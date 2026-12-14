@@ -212,7 +212,7 @@ a.previewFrame:hover { border-color: var(--gold); transform: translateY(-2px); }
   padding-top: 0.25rem;
 }
 
-.n8nMetaPill {
+.metaPill {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
@@ -226,9 +226,9 @@ a.previewFrame:hover { border-color: var(--gold); transform: translateY(-2px); }
   line-height: 1.1;
 }
 
-.n8nMetaPill strong { color: var(--text-1); }
+.metaPill strong { color: var(--text-1); }
 
-.n8nBadgeArea { min-width: 0; }
+.badgeArea { min-width: 0; }
 
 .interactionHint {
   display: flex;
