@@ -154,7 +154,7 @@ a.previewFrame:hover { border-color: var(--gold); transform: translateY(-2px); }
 /* Featured learning achievement */
 .featuredCard {
   margin: 0 0 1.15rem;
-  padding: 1.05rem 1.15rem 0.85rem;
+  padding: 1.25rem 1.35rem 1.1rem;
   border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--bg-card);
@@ -164,7 +164,7 @@ a.previewFrame:hover { border-color: var(--gold); transform: translateY(-2px); }
 .featuredCardMain {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 0.7rem;
+  gap: 0.9rem;
 }
 
 .featuredCardHeader {
@@ -217,7 +217,7 @@ a.previewFrame:hover { border-color: var(--gold); transform: translateY(-2px); }
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 0.42rem;
+  margin-bottom: 0.6rem;
 }
 
 .featuredActions {
@@ -231,40 +231,35 @@ a.previewFrame:hover { border-color: var(--gold); transform: translateY(-2px); }
 
 .linkedinPostLink {
   display: inline-flex;
-  min-height: 28px;
+  min-height: 24px;
   align-items: center;
-  justify-content: center;
-  gap: 0.32rem;
-  padding: 0.28rem 0.55rem;
-  border: 1px solid var(--border-hi);
-  border-radius: 999px;
-  background: transparent;
+  gap: 0.28rem;
+  padding: 0.12rem 0;
+  border-bottom: 1px solid var(--border-hi);
   color: var(--text-2);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 650;
-  line-height: 1;
+  line-height: 1.2;
   text-decoration: none;
   white-space: nowrap;
-  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+  transition: color 0.18s ease, border-color 0.18s ease;
 }
 
 .linkedinPostLink:hover {
-  transform: translateY(-1px);
   border-color: var(--gold);
-  background: var(--bg-surface);
   color: var(--gold);
 }
 
 .linkedinPostLink:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 3px;
+  border-radius: 2px;
 }
 
-.linkedinPostMark {
-  color: #0a66c2;
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: -0.06em;
+.linkedinPostArrow {
+  color: var(--gold);
+  font-size: 0.78rem;
+  line-height: 1;
 }
 
 .interactionCue {
@@ -326,7 +321,7 @@ a.previewFrame:hover { border-color: var(--gold); transform: translateY(-2px); }
 .badgeImageWrap {
   position: relative;
   display: grid;
-  width: min(100%, 143px);
+  width: min(100%, 180px);
   aspect-ratio: 1;
   place-items: center;
 }
@@ -625,12 +620,12 @@ a.verifyButton:hover {
 
 @media (max-width: 900px) and (min-width: 701px) {
   .badgeGrid { gap: 0.2rem; }
-  .badgeImageWrap { width: min(100%, 129px); }
+  .badgeImageWrap { width: min(100%, 150px); }
   .badgeLabel { font-size: 0.76rem; }
 }
 
 @media (max-width: 700px) {
-  .featuredCard { padding: 0.9rem 0.8rem 0.75rem; }
+  .featuredCard { padding: 1rem 0.9rem 0.9rem; }
   .sectionHeading {
     margin-bottom: 1.1rem;
     text-align: center;
@@ -653,11 +648,11 @@ a.verifyButton:hover {
   .featuredDescription { font-size: 0.84rem; }
   .badgeGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.6rem 0.7rem;
-    padding: 0.2rem 0.1rem 0.35rem;
+    gap: 0.8rem 0.75rem;
+    padding: 0.45rem 0.1rem 0.45rem;
   }
-  .badgeButton { padding: 0.35rem 0.25rem 0.45rem; }
-  .badgeImageWrap { width: min(100%, 170px); }
+  .badgeButton { padding: 0.4rem 0.3rem 0.5rem; }
+  .badgeImageWrap { width: min(100%, 200px); }
   .badgeLabel { font-size: 0.9rem; }
   .badgeActionIndicator {
     right: 0.08rem;
