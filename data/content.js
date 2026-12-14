@@ -40,7 +40,7 @@ export const FeaturedContent = {
   badgeCountLabel: 'badges',
   interactionHint: 'Select a badge for details',
   linkedinPostUrl: 'https://lnkd.in/p/eW8Kwbnd',
-  linkedinPostLabel: 'View post',
+  linkedinPostLabel: 'LinkedIn post',
   completedLabel: 'Completed',
   verifyLabel: 'Verify on Accredible',
   modalDismissHint: 'Click or swipe anywhere to return to the badges',
