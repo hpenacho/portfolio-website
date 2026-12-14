@@ -198,8 +198,12 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
                         rel="noopener noreferrer"
                         aria-label="View the n8n achievements post on LinkedIn"
                       >
+                        <svg className={styles.linkedinIcon} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                          <path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.35V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.264 2.37 4.264 5.455v6.286z" />
+                          <path fill="currentColor" d="M5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124z" />
+                          <path fill="currentColor" d="M3.55 9h3.55v11.452H3.55z" />
+                        </svg>
                         {FeaturedContent.linkedinPostLabel}
-                        <span className={styles.linkedinPostArrow} aria-hidden="true">↗</span>
                       </a>
                     </div>
                   </div>
@@ -232,7 +236,7 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
                             alt=""
                             width={400}
                             height={400}
-                            sizes="(max-width: 700px) 200px, (max-width: 900px) 150px, 180px"
+                            sizes="(max-width: 700px) 220px, (max-width: 900px) 180px, 224px"
                             className={styles.badgeImage}
                           />
                           <span className={`${styles.badgeActionIndicator} ${styles.plusIcon}`} aria-hidden="true">+</span>
