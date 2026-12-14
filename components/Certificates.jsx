@@ -199,14 +199,14 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
                     <strong>{FeaturedContent.badges.length}</strong> {FeaturedContent.badgeCountLabel}
                   </span>
                   <span className={styles.metaPill}>{FeaturedContent.dateRange}</span>
+                  <span className={styles.interactionCue}>
+                    <span className={styles.interactionCueIcon} aria-hidden="true">+</span>
+                    {FeaturedContent.interactionHint}
+                  </span>
                 </div>
               </div>
 
               <div className={styles.badgeArea}>
-                <p className={styles.interactionHint}>
-                  <span className={styles.hintIcon} aria-hidden="true">+</span>
-                  {FeaturedContent.interactionHint}
-                </p>
                 <div className={styles.badgeGrid} aria-label={FeaturedContent.badgeListAriaLabel}>
                   {FeaturedContent.badges.map(badge => {
                     const selected = selectedBadgeId === badge.id;
@@ -233,10 +233,7 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
                             sizes="(max-width: 700px) 44vw, 128px"
                             className={styles.badgeImage}
                           />
-                          <span className={styles.badgeActionIndicator} aria-hidden="true">
-                            <span className={styles.badgeActionIcon}>+</span>
-                            <span>{FeaturedContent.badgeOpenLabel}</span>
-                          </span>
+                          <span className={styles.badgeActionIndicator} aria-hidden="true">+</span>
                         </span>
                         <span className={styles.badgeLabel}>{badge.label}</span>
                       </button>
