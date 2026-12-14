@@ -236,7 +236,7 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
                             alt=""
                             width={400}
                             height={400}
-                            sizes="(max-width: 390px) 170px, (max-width: 900px) 220px, 260px"
+                            sizes="(max-width: 700px) 170px, (max-width: 900px) 135px, 150px"
                             className={styles.badgeImage}
                           />
                           <span className={`${styles.badgeActionIndicator} ${styles.plusIcon}`} aria-hidden="true">+</span>
