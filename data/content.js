@@ -43,6 +43,31 @@ export const FeaturedContent = {
   modalDismissHint: 'Click or swipe anywhere to return to the badges',
   badges: [
     {
+      id: 'foundations',
+      label: 'Foundations Pathway',
+      buttonLabel: 'View course details: Foundations Pathway',
+      title: 'Foundations Pathway',
+      kind: 'Pathway completion',
+      completed: '28 November 2026',
+      image: '/badges/n8n_FoundationsPathway.png',
+      accredibleUrl: 'https://badges.n8n.io/56cd78b5-d514-4a6e-a2b0-1829bb3feabf',
+      introduction: 'Pathway certification confirming full completion of all three n8n Foundations courses (Essentials, Integrations, In Practice). Validates the entire lifecycle of production-ready workflow orchestration:',
+      sections: [
+        {
+          heading: 'Core & data',
+          items: ['Data mapping, triggers, expressions, JSON, binary data, pagination, and Data Tables.'],
+        },
+        {
+          heading: 'Integration',
+          items: ['API integration, HTTP requests, webhooks, auth, conditional logic, and sub-workflows.'],
+        },
+        {
+          heading: 'AI & reliability',
+          items: ['AI Agents, testing, debugging, error handling, and monitoring.'],
+        },
+      ],
+    },
+    {
       id: 'quickstart',
       label: 'Quickstart',
       buttonLabel: 'View course details: Quickstart',
@@ -116,31 +141,7 @@ export const FeaturedContent = {
         },
       ],
     },
-    {
-      id: 'foundations',
-      label: 'Foundations Pathway',
-      buttonLabel: 'View course details: Foundations Pathway',
-      title: 'Foundations Pathway',
-      kind: 'Pathway completion',
-      completed: '28 November 2026',
-      image: '/badges/n8n_FoundationsPathway.png',
-      accredibleUrl: 'https://badges.n8n.io/56cd78b5-d514-4a6e-a2b0-1829bb3feabf',
-      introduction: 'Pathway certification confirming full completion of all three n8n Foundations courses (Essentials, Integrations, In Practice). Validates the entire lifecycle of production-ready workflow orchestration:',
-      sections: [
-        {
-          heading: 'Core & data',
-          items: ['Data mapping, triggers, expressions, JSON, binary data, pagination, and Data Tables.'],
-        },
-        {
-          heading: 'Integration',
-          items: ['API integration, HTTP requests, webhooks, auth, conditional logic, and sub-workflows.'],
-        },
-        {
-          heading: 'AI & reliability',
-          items: ['AI Agents, testing, debugging, error handling, and monitoring.'],
-        },
-      ],
-    },
+
     {
       id: 'in-practice',
       label: 'In Practice',
