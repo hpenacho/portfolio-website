@@ -28,73 +28,66 @@ export const person = {
 };
 
 export const n8nFeaturedBadges = [
+      {
+    id: 'pathway',
+    title: 'Foundations Pathway',
+    shortTitle: 'Foundations Pathway',
+    completed: '28 November 2026',
+    image: '/badges/n8n_FoundationsPathway.png',
+    description: 'Completed the n8n Foundations learning pathway, bringing together the core concepts covered in the course sequence.',
+    accredibleUrl: 'https://badges.n8n.io/56cd78b5-d514-4a6e-a2b0-1829bb3feabf',
+  },
+    {
+    id: 'quickstart',
+    title: 'n8n Quickstart',
+    shortTitle: 'Quickstart',
+    completed: '19 November 2026',
+    image: '/badges/n8n_Quickstart.png',
+    description: 'A practical introduction to n8n, building a first workflow and understanding the core workflow-building experience.',
+    accredibleUrl: 'https://badges.n8n.io/d2233eed-f50d-4bae-a8b7-e3327e48d6ca#acc.ZDlK21iy',
+  },
+
   {
     id: 'essentials',
     title: 'Essentials: Your First Workflows',
     shortTitle: 'Essentials',
     completed: '21 November 2026',
-    image: '/badges/n8nEssentials.webp',
+    image: '/badges/n8nEssentials.png',
     description: 'Learned the foundations of building workflows in n8n, connecting steps and automating repeatable tasks.',
-    accredibleUrl: null,
+    accredibleUrl: 'https://badges.n8n.io/88dad208-dd70-4bb5-8d58-78c79b8ee1ae',
   },
   {
     id: 'integrations',
     title: 'Integrations: APIs & Connected',
     shortTitle: 'Integrations',
     completed: '26 November 2026',
-    image: '/badges/n8nIntegrations.webp',
+    image: '/badges/n8n_Integrations.png',
     description: 'Focused on connecting services and working with APIs to move data between systems and build connected automations.',
-    accredibleUrl: null,
+    accredibleUrl: 'https://badges.n8n.io/20f270d5-4684-486b-a64f-cb223d661721',
   },
-  {
-    id: 'pathway',
-    title: 'Foundations Pathway',
-    shortTitle: 'Foundations Pathway',
-    completed: '28 November 2026',
-    image: '/badges/n8nFoundationsPathway.webp',
-    description: 'Completed the n8n Foundations learning pathway, bringing together the core concepts covered in the course sequence.',
-    accredibleUrl: null,
-  },
+
   {
     id: 'in-practice',
     title: 'In Practice: AI, Testing & Best Practices',
     shortTitle: 'AI & Best Practices',
     completed: '28 November 2026',
-    image: '/badges/n8nInPracticeAI.webp',
+    image: '/badges/n8n_InPracticeAI.png',
     description: 'Explored practical AI workflows, testing approaches and practices for making automations more reliable.',
-    accredibleUrl: null,
+    accredibleUrl: 'https://badges.n8n.io/dba7d6e8-99c4-4942-bc4b-b7885dcf5209',
   },
   {
     id: 'agents',
     title: 'Introduction to Agents',
     shortTitle: 'Introduction to Agents',
     completed: '1 December 2026',
-    image: '/badges/n8nIntroductionToAgents.webp',
+    image: '/badges/n8n_IntroductionToAgents.png',
     description: 'An introduction to agentic workflows in n8n and how AI agents can use tools and connected services to complete tasks.',
-    accredibleUrl: null,
+    accredibleUrl: 'https://badges.n8n.io/dba7d6e8-99c4-4942-bc4b-b7885dcf5209',
   },
-  {
-    id: 'quickstart',
-    title: 'n8n Quickstart',
-    shortTitle: 'Quickstart',
-    completed: '19 November 2026',
-    image: '/badges/n8nQuickstart.webp',
-    description: 'A practical introduction to n8n, building a first workflow and understanding the core workflow-building experience.',
-    accredibleUrl: null,
-  },
+
 ];
 
 export const credentials = [
-  {
-    title: 'n8n Quickstart',
-    issuer: 'n8n',
-    year: '2026',
-    category: 'Workflow automation',
-    description: 'A practical course in workflow orchestration, API integrations and AI-powered automations.',
-    mark: '⌘',
-    certificateImage: '/certificateThumbnails/n8n-quickstart.webp',
-    certificateUrl: 'https://learn.n8n.io/certificates/1d1ecb33606d4941999728ef86f09ecd',
-  },
     {
     title: 'AI Agents Course',
     issuer: 'Hugging Face',
