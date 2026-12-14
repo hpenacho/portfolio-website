@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { useReveal } from '../hooks/useReveal';
 import styles from '../styles/Certificates.module.css';
-import { credentials, n8nFeaturedContent } from '../data/content';
+import { credentials, FeaturedContent } from '../data/content';
 
 const HOMEPAGE_CREDENTIAL_LIMIT = 5;
 
@@ -72,7 +72,7 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
   const badgeModalRef = useRef(null);
   const lastBadgeTriggerRef = useRef(null);
   const touchStartRef = useRef(null);
-  const activeN8nBadge = n8nFeaturedContent.badges.find(badge => badge.id === activeN8nBadgeId) || null;
+  const activeN8nBadge = FeaturedContent.badges.find(badge => badge.id === activeN8nBadgeId) || null;
 
   useEffect(() => {
     if (!activeN8nBadgeId) return undefined;
@@ -178,30 +178,30 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
             ref={n8nFeatureRef}
             className={styles.n8nFeature}
             onClick={handleN8nFeatureClick}
-            aria-label={n8nFeaturedContent.featureAriaLabel}
+            aria-label={FeaturedContent.featureAriaLabel}
           >
             <div className={styles.n8nFeatureMain}>
               <div className={styles.n8nFeatureHeader}>
                 <div className={styles.n8nFeatureCopy}>
-                  <span className={styles.n8nFeatureEyebrow}>{n8nFeaturedContent.eyebrow}</span>
-                  <h3 className={styles.n8nFeatureTitle}>{n8nFeaturedContent.heading}</h3>
-                  <p className={styles.n8nFeatureDescription}>{n8nFeaturedContent.summary}</p>
+                  <span className={styles.n8nFeatureEyebrow}>{FeaturedContent.eyebrow}</span>
+                  <h3 className={styles.n8nFeatureTitle}>{FeaturedContent.heading}</h3>
+                  <p className={styles.n8nFeatureDescription}>{FeaturedContent.summary}</p>
                 </div>
                 <div className={styles.n8nFeatureMeta}>
                   <span className={styles.n8nMetaPill}>
-                    <strong>{n8nFeaturedContent.badges.length}</strong> {n8nFeaturedContent.badgeCountLabel}
+                    <strong>{FeaturedContent.badges.length}</strong> {FeaturedContent.badgeCountLabel}
                   </span>
-                  <span className={styles.n8nMetaPill}>{n8nFeaturedContent.dateRange}</span>
+                  <span className={styles.n8nMetaPill}>{FeaturedContent.dateRange}</span>
                 </div>
               </div>
 
               <div className={styles.n8nBadgeArea}>
                 <p className={styles.n8nInteractionHint}>
                   <span className={styles.n8nHintIcon} aria-hidden="true">+</span>
-                  {n8nFeaturedContent.interactionHint}
+                  {FeaturedContent.interactionHint}
                 </p>
-                <div className={styles.n8nBadgeGrid} aria-label={n8nFeaturedContent.badgeListAriaLabel}>
-                  {n8nFeaturedContent.badges.map(badge => {
+                <div className={styles.n8nBadgeGrid} aria-label={FeaturedContent.badgeListAriaLabel}>
+                  {FeaturedContent.badges.map(badge => {
                     const selected = activeN8nBadgeId === badge.id;
                     return (
                       <button
@@ -263,7 +263,7 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
                       alt={activeN8nBadge.title}
                       width={240}
                       height={240}
-                      sizes="(max-width: 700px) 170px, 220px"
+                      sizes="(max-width: 700px) 112px, 210px"
                       className={styles.n8nBadgeModalImage}
                       priority
                     />
@@ -273,7 +273,7 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
                     <span className={styles.n8nDetailKind}>{activeN8nBadge.kind}</span>
                     <h3 id="n8n-badge-modal-title">{activeN8nBadge.title}</h3>
                     <p className={styles.n8nBadgeModalDate}>
-                      {n8nFeaturedContent.completedLabel} {activeN8nBadge.completed}
+                      {FeaturedContent.completedLabel} {activeN8nBadge.completed}
                     </p>
                     <p className={styles.n8nDetailIntroduction}>{activeN8nBadge.introduction}</p>
 
@@ -290,26 +290,28 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
                       </div>
                     )}
 
-                    {activeN8nBadge.accredibleUrl ? (
-                      <a
-                        className={styles.n8nVerifyButton}
-                        href={activeN8nBadge.accredibleUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {n8nFeaturedContent.verifyLabel} <span aria-hidden="true">↗</span>
-                      </a>
-                    ) : (
-                      <button
-                        type="button"
-                        className={styles.n8nVerifyButtonDisabled}
-                        disabled
-                        title={n8nFeaturedContent.missingUrlHint}
-                      >
-                        {n8nFeaturedContent.verifyLabel} <span aria-hidden="true">↗</span>
-                      </button>
-                    )}
-                    <p className={styles.n8nBadgeModalHint}>{n8nFeaturedContent.modalDismissHint}</p>
+                    <div className={styles.n8nBadgeModalActions}>
+                      {activeN8nBadge.accredibleUrl ? (
+                        <a
+                          className={styles.n8nVerifyButton}
+                          href={activeN8nBadge.accredibleUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {FeaturedContent.verifyLabel} <span aria-hidden="true">↗</span>
+                        </a>
+                      ) : (
+                        <button
+                          type="button"
+                          className={styles.n8nVerifyButtonDisabled}
+                          disabled
+                          title={FeaturedContent.missingUrlHint}
+                        >
+                          {FeaturedContent.verifyLabel} <span aria-hidden="true">↗</span>
+                        </button>
+                      )}
+                      <p className={styles.n8nBadgeModalHint}>{FeaturedContent.modalDismissHint}</p>
+                    </div>
                   </div>
                 </div>
               </div>
