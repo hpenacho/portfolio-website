@@ -231,9 +231,9 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
                           <Image
                             src={badge.image}
                             alt=""
-                            width={180}
-                            height={180}
-                            sizes="(max-width: 700px) 44vw, 128px"
+                            width={400}
+                            height={400}
+                            sizes="(max-width: 700px) 170px, 143px"
                             className={styles.badgeImage}
                           />
                           <span className={`${styles.badgeActionIndicator} ${styles.plusIcon}`} aria-hidden="true">+</span>
