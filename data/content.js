@@ -27,7 +27,7 @@ export const person = {
   },
 };
 
-export const n8nFeaturedContent = {
+export const FeaturedContent = {
   featureAriaLabel: 'Featured n8n learning achievements',
   badgeListAriaLabel: 'n8n course and pathway badges',
   eyebrow: 'Featured learning',
