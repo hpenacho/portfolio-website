@@ -79,6 +79,7 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
     if (!activeN8nBadgeId) return undefined;
 
     const previousOverflow = document.body.style.overflow;
+    const previouslyFocused = document.activeElement;
     const appRoot = document.getElementById('__next');
     const previousAppFilter = appRoot?.style.filter || '';
     const previousAppTransition = appRoot?.style.transition || '';
