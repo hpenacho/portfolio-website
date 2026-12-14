@@ -506,27 +506,38 @@ a.previewFrame:hover { border-color: var(--gold); transform: translateY(-2px); }
 .verifyButton,
 .verifyButtonDisabled {
   display: inline-flex;
+  min-width: 220px;
+  min-height: 46px;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
-  min-height: 40px;
-  padding: 0.55rem 0.9rem;
-  border: 1px solid var(--gold-glow);
+  gap: 0.5rem;
+  padding: 0.68rem 1.2rem;
+  border: 1px solid var(--gold);
   border-radius: 8px;
-  background: var(--gold-pale);
-  color: var(--gold);
+  background: var(--gold);
+  color: #fff;
   font-family: inherit;
-  font-size: 0.78rem;
-  font-weight: 650;
+  font-size: 0.84rem;
+  font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
-  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 a.verifyButton:hover {
-  border-color: var(--gold);
-  background: var(--gold-glow);
-  color: var(--coral);
+  transform: translateY(-1px);
+  border-color: var(--coral);
+  background: var(--coral);
+  color: #fff;
+}
+
+[data-theme="dark"] .verifyButton,
+[data-theme="dark"] .verifyButtonDisabled {
+  color: #20140f;
+}
+
+[data-theme="dark"] a.verifyButton:hover {
+  color: #20140f;
 }
 
 .verifyButton:focus-visible {
@@ -636,7 +647,11 @@ a.verifyButton:hover {
     flex-direction: column;
   }
   .verifyButton,
-  .verifyButtonDisabled { width: 100%; }
+  .verifyButtonDisabled {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
