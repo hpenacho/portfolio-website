@@ -157,7 +157,7 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
 
   const availableCredentials = archive
     ? credentials
-    : credentials.filter(item => item.title !== 'n8n Quickstart');
+    : credentials.filter(item => item.title !== FeaturedContent.replacedCredentialTitle);
   const displayedCredentials = archive || limit === null
     ? availableCredentials
     : availableCredentials.slice(0, limit);
