@@ -219,7 +219,6 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
                         aria-label={badge.buttonLabel}
                         aria-expanded={selected}
                         aria-controls="featured-badge-modal"
-                        aria-pressed={selected}
                         onClick={event => {
                           lastBadgeTriggerRef.current = event.currentTarget;
                           setSelectedBadgeId(current => current === badge.id ? null : badge.id);
@@ -235,7 +234,8 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
                             className={styles.badgeImage}
                           />
                           <span className={styles.badgeActionIndicator} aria-hidden="true">
-                            {selected ? '−' : '+'}
+                            <span className={styles.badgeActionIcon}>+</span>
+                            <span>{FeaturedContent.badgeOpenLabel}</span>
                           </span>
                         </span>
                         <span className={styles.badgeLabel}>{badge.label}</span>
