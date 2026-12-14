@@ -305,9 +305,10 @@ a.previewFrame:hover { border-color: var(--gold); transform: translateY(-2px); }
   display: grid;
   flex: 0 0 auto;
   place-items: center;
+  border: 1px solid rgba(74, 43, 32, 0.12);
   border-radius: 50%;
-  background: var(--gold);
-  color: #fff;
+  background: #D59A82;
+  color: #4A2B20;
   font-family: Arial, sans-serif;
   font-size: 0.95rem;
   font-weight: 500;
