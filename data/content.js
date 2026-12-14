@@ -28,17 +28,24 @@ export const person = {
 };
 
 export const n8nFeaturedContent = {
+  featureAriaLabel: 'Featured n8n learning achievements',
+  badgeListAriaLabel: 'n8n course and pathway badges',
   eyebrow: 'Featured learning',
   heading: 'n8n learning achievements',
   summary: 'Six completed badges across n8n courses and the Foundations Pathway.',
+  dateRange: 'November–December 2026',
   badgeCountLabel: 'badges',
   interactionHint: 'Hover and click a badge for course details',
+  badgeButtonLabelPrefix: 'View course details: ',
   completedLabel: 'Completed',
+  badgeButtonLabelPrefix: 'View course details: ',
   verifyLabel: 'Verify on Accredible',
+  missingUrlHint: 'Add this badge’s public Accredible URL in data/content.js',
   badges: [
     {
       id: 'quickstart',
       label: 'Quickstart',
+      buttonLabel: n8nFeaturedContent.badgeButtonLabelPrefix + 'Quickstart',
       title: 'n8n Quickstart (QS101)',
       kind: 'Course completion',
       completed: '19 November 2026',
@@ -67,6 +74,7 @@ export const n8nFeaturedContent = {
     {
       id: 'essentials',
       label: 'Essentials',
+      buttonLabel: n8nFeaturedContent.badgeButtonLabelPrefix + 'Essentials',
       title: 'n8n101 — Essentials: Your First Workflows',
       kind: 'Course completion',
       completed: '21 November 2026',
@@ -78,6 +86,7 @@ export const n8nFeaturedContent = {
     {
       id: 'integrations',
       label: 'Integrations',
+      buttonLabel: n8nFeaturedContent.badgeButtonLabelPrefix + 'Integrations',
       title: 'n8n102 — Integrations: APIs & Connected Workflows',
       kind: 'Course completion',
       completed: '26 November 2026',
@@ -110,6 +119,7 @@ export const n8nFeaturedContent = {
     {
       id: 'foundations',
       label: 'Foundations Pathway',
+      buttonLabel: n8nFeaturedContent.badgeButtonLabelPrefix + 'Foundations Pathway',
       title: 'Foundations Pathway',
       kind: 'Pathway completion',
       completed: '28 November 2026',
@@ -134,6 +144,7 @@ export const n8nFeaturedContent = {
     {
       id: 'in-practice',
       label: 'In Practice',
+      buttonLabel: n8nFeaturedContent.badgeButtonLabelPrefix + 'In Practice',
       title: 'n8n103 — In Practice: AI, Testing & Best Practices',
       kind: 'Course completion',
       completed: '28 November 2026',
@@ -158,6 +169,7 @@ export const n8nFeaturedContent = {
     {
       id: 'agents',
       label: 'Introduction to Agents',
+      buttonLabel: n8nFeaturedContent.badgeButtonLabelPrefix + 'Introduction to Agents',
       title: 'n8n AI201: Introduction to Agents',
       kind: 'Course completion',
       completed: '1 December 2026',
