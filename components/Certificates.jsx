@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useReveal } from '../hooks/useReveal';
 import styles from '../styles/Certificates.module.css';
 import { credentials } from '../data/content';
+import N8nFeatured from './N8nFeatured';
 
 const HOMEPAGE_CREDENTIAL_LIMIT = 5;
 
@@ -66,10 +67,13 @@ function CredentialRow({ item }) {
 }
 
 export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENTIAL_LIMIT }) {
-  const displayedCredentials = archive || limit === null
+  const availableCredentials = archive
     ? credentials
-    : credentials.slice(0, limit);
-  const hasMore = !archive && displayedCredentials.length < credentials.length;
+    : credentials.filter(item => item.title !== 'n8n Quickstart');
+  const displayedCredentials = archive || limit === null
+    ? availableCredentials
+    : availableCredentials.slice(0, limit);
+  const hasMore = !archive && displayedCredentials.length < availableCredentials.length;
 
   return (
     <section id="certificates" className={`${styles.section} ${archive ? styles.archiveSection : ''}`}>
@@ -87,6 +91,8 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
               : 'Selected learning in AI, automation and integrations.'}
           </p>
         </div>
+
+        {!archive && <N8nFeatured />}
 
         <div className={styles.credentialList} id="certificate-list">
           {displayedCredentials.map(item => (
