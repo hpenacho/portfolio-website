@@ -302,29 +302,16 @@ a.previewFrame:hover { border-color: var(--gold); transform: translateY(-2px); }
 }
 
 .plusIcon {
-  position: relative;
-  display: inline-block;
+  display: grid;
   flex: 0 0 auto;
+  place-items: center;
   border-radius: 50%;
-  background: var(--sage);
-}
-
-.plusIcon::before,
-.plusIcon::after {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  display: block;
-  width: 9px;
-  height: 1.5px;
-  border-radius: 2px;
-  background: #fff;
-  content: "";
-  transform: translate(-50%, -50%);
-}
-
-.plusIcon::after {
-  transform: translate(-50%, -50%) rotate(90deg);
+  background: var(--gold);
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1;
 }
 
 .badgeActionIndicator {
@@ -343,11 +330,6 @@ a.previewFrame:hover { border-color: var(--gold); transform: translateY(-2px); }
 .badgeButton:focus-visible .badgeActionIndicator {
   transform: scale(1.07);
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
-}
-
-[data-theme="dark"] .plusIcon::before,
-[data-theme="dark"] .plusIcon::after {
-  background: #101012;
 }
 
 .badgeLabel {
