@@ -45,7 +45,7 @@ export const n8nFeaturedContent = {
     {
       id: 'quickstart',
       label: 'Quickstart',
-      buttonLabel: n8nFeaturedContent.badgeButtonLabelPrefix + 'Quickstart',
+      buttonLabel: 'View course details: Quickstart',
       title: 'n8n Quickstart (QS101)',
       kind: 'Course completion',
       completed: '19 November 2026',
@@ -74,7 +74,7 @@ export const n8nFeaturedContent = {
     {
       id: 'essentials',
       label: 'Essentials',
-      buttonLabel: n8nFeaturedContent.badgeButtonLabelPrefix + 'Essentials',
+      buttonLabel: 'View course details: Essentials',
       title: 'n8n101 — Essentials: Your First Workflows',
       kind: 'Course completion',
       completed: '21 November 2026',
@@ -86,7 +86,7 @@ export const n8nFeaturedContent = {
     {
       id: 'integrations',
       label: 'Integrations',
-      buttonLabel: n8nFeaturedContent.badgeButtonLabelPrefix + 'Integrations',
+      buttonLabel: 'View course details: Integrations',
       title: 'n8n102 — Integrations: APIs & Connected Workflows',
       kind: 'Course completion',
       completed: '26 November 2026',
@@ -119,7 +119,7 @@ export const n8nFeaturedContent = {
     {
       id: 'foundations',
       label: 'Foundations Pathway',
-      buttonLabel: n8nFeaturedContent.badgeButtonLabelPrefix + 'Foundations Pathway',
+      buttonLabel: 'View course details: Foundations Pathway',
       title: 'Foundations Pathway',
       kind: 'Pathway completion',
       completed: '28 November 2026',
@@ -144,7 +144,7 @@ export const n8nFeaturedContent = {
     {
       id: 'in-practice',
       label: 'In Practice',
-      buttonLabel: n8nFeaturedContent.badgeButtonLabelPrefix + 'In Practice',
+      buttonLabel: 'View course details: In Practice',
       title: 'n8n103 — In Practice: AI, Testing & Best Practices',
       kind: 'Course completion',
       completed: '28 November 2026',
@@ -169,7 +169,7 @@ export const n8nFeaturedContent = {
     {
       id: 'agents',
       label: 'Introduction to Agents',
-      buttonLabel: n8nFeaturedContent.badgeButtonLabelPrefix + 'Introduction to Agents',
+      buttonLabel: 'View course details: Introduction to Agents',
       title: 'n8n AI201: Introduction to Agents',
       kind: 'Course completion',
       completed: '1 December 2026',
