@@ -36,9 +36,7 @@ export const n8nFeaturedContent = {
   dateRange: 'November–December 2026',
   badgeCountLabel: 'badges',
   interactionHint: 'Hover and click a badge for course details',
-  badgeButtonLabelPrefix: 'View course details: ',
   completedLabel: 'Completed',
-  badgeButtonLabelPrefix: 'View course details: ',
   verifyLabel: 'Verify on Accredible',
   missingUrlHint: 'Add this badge’s public Accredible URL in data/content.js',
   badges: [
