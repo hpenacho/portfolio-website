@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { createPortal } from 'react-dom';
 import { useEffect, useRef, useState } from 'react';
 import { useReveal } from '../hooks/useReveal';
 import styles from '../styles/Certificates.module.css';
@@ -78,15 +79,18 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
     if (!activeN8nBadgeId) return undefined;
 
     const previousOverflow = document.body.style.overflow;
-    const previouslyFocused = document.activeElement;
-    document.body.style.overflow = 'hidden';
-    badgeModalRef.current?.focus();
+    const appRoot = document.getElementById('__next');
+    const previousAppFilter = appRoot?.style.filter || '';
+    const previousAppTransition = appRoot?.style.transition || '';
 
-    const handleOutsidePointer = event => {
-      if (n8nFeatureRef.current && !n8nFeatureRef.current.contains(event.target)) {
-        setActiveN8nBadgeId(null);
-      }
-    };
+    document.body.style.overflow = 'hidden';
+
+    if (appRoot) {
+      appRoot.style.transition = 'filter 260ms ease';
+      appRoot.style.filter = 'blur(8px)';
+    }
+
+    badgeModalRef.current?.focus();
 
     const handleKeyDown = event => {
       if (event.key === 'Escape') {
@@ -117,11 +121,13 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
       }
     };
 
-    document.addEventListener('pointerdown', handleOutsidePointer);
     document.addEventListener('keydown', handleKeyDown);
     return () => {
       document.body.style.overflow = previousOverflow;
-      document.removeEventListener('pointerdown', handleOutsidePointer);
+      if (appRoot) {
+        appRoot.style.filter = previousAppFilter;
+        appRoot.style.transition = previousAppTransition;
+      }
       document.removeEventListener('keydown', handleKeyDown);
       const focusTarget = lastBadgeTriggerRef.current || previouslyFocused;
       if (focusTarget && typeof focusTarget.focus === 'function') focusTarget.focus();
@@ -239,7 +245,7 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
               </div>
             </div>
 
-            {activeN8nBadge && (
+            {activeN8nBadge && typeof document !== 'undefined' && createPortal(
               <div
                 className={styles.n8nBadgeModalBackdrop}
                 onClick={() => setActiveN8nBadgeId(null)}
@@ -257,64 +263,67 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
                   tabIndex={-1}
                   onClick={() => setActiveN8nBadgeId(null)}
                 >
-                  <div className={styles.n8nBadgeModalArtwork}>
-                    <Image
-                      src={activeN8nBadge.image}
-                      alt={activeN8nBadge.title}
-                      width={240}
-                      height={240}
-                      sizes="(max-width: 700px) 112px, 210px"
-                      className={styles.n8nBadgeModalImage}
-                      priority
-                    />
-                  </div>
+                  <div className={styles.n8nBadgeModalHeader}>
+                    <div className={styles.n8nBadgeModalArtwork}>
+                      <Image
+                        src={activeN8nBadge.image}
+                        alt={activeN8nBadge.title}
+                        width={240}
+                        height={240}
+                        sizes="(max-width: 700px) 112px, 210px"
+                        className={styles.n8nBadgeModalImage}
+                        priority
+                      />
+                    </div>
 
-                  <div className={styles.n8nBadgeModalCopy}>
-                    <span className={styles.n8nDetailKind}>{activeN8nBadge.kind}</span>
-                    <h3 id="n8n-badge-modal-title">{activeN8nBadge.title}</h3>
-                    <p className={styles.n8nBadgeModalDate}>
-                      {FeaturedContent.completedLabel} {activeN8nBadge.completed}
-                    </p>
-                    <p className={styles.n8nDetailIntroduction}>{activeN8nBadge.introduction}</p>
-
-                    {activeN8nBadge.sections.length > 0 && (
-                      <div className={styles.n8nDetailSections}>
-                        {activeN8nBadge.sections.map(section => (
-                          <div className={styles.n8nDetailSection} key={section.heading}>
-                            <h4>{section.heading}</h4>
-                            <ul>
-                              {section.items.map(item => <li key={item}>{item}</li>)}
-                            </ul>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-
-                    <div className={styles.n8nBadgeModalActions}>
-                      {activeN8nBadge.accredibleUrl ? (
-                        <a
-                          className={styles.n8nVerifyButton}
-                          href={activeN8nBadge.accredibleUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          {FeaturedContent.verifyLabel} <span aria-hidden="true">↗</span>
-                        </a>
-                      ) : (
-                        <button
-                          type="button"
-                          className={styles.n8nVerifyButtonDisabled}
-                          disabled
-                          title={FeaturedContent.missingUrlHint}
-                        >
-                          {FeaturedContent.verifyLabel} <span aria-hidden="true">↗</span>
-                        </button>
-                      )}
-                      <p className={styles.n8nBadgeModalHint}>{FeaturedContent.modalDismissHint}</p>
+                    <div className={styles.n8nBadgeModalCopy}>
+                      <span className={styles.n8nDetailKind}>{activeN8nBadge.kind}</span>
+                      <h3 id="n8n-badge-modal-title">{activeN8nBadge.title}</h3>
+                      <p className={styles.n8nBadgeModalDate}>
+                        {FeaturedContent.completedLabel} {activeN8nBadge.completed}
+                      </p>
+                      <p className={styles.n8nDetailIntroduction}>{activeN8nBadge.introduction}</p>
                     </div>
                   </div>
+
+                  {activeN8nBadge.sections.length > 0 && (
+                    <div className={styles.n8nDetailSections}>
+                      {activeN8nBadge.sections.map(section => (
+                        <div className={styles.n8nDetailSection} key={section.heading}>
+                          <h4>{section.heading}</h4>
+                          <ul>
+                            {section.items.map(item => <li key={item}>{item}</li>)}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  <div className={styles.n8nBadgeModalActions}>
+                    {activeN8nBadge.accredibleUrl ? (
+                      <a
+                        className={styles.n8nVerifyButton}
+                        href={activeN8nBadge.accredibleUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {FeaturedContent.verifyLabel} <span aria-hidden="true">↗</span>
+                      </a>
+                    ) : (
+                      <button
+                        type="button"
+                        className={styles.n8nVerifyButtonDisabled}
+                        disabled
+                        title={FeaturedContent.missingUrlHint}
+                      >
+                        {FeaturedContent.verifyLabel} <span aria-hidden="true">↗</span>
+                      </button>
+                    )}
+                    <p className={styles.n8nBadgeModalHint}>{FeaturedContent.modalDismissHint}</p>
+                  </div>
                 </div>
-              </div>
+              </div>,
+              document.body
             )}
           </article>
         )}
