@@ -241,17 +241,9 @@ a.previewFrame:hover { border-color: var(--gold); transform: translateY(-2px); }
 }
 
 .interactionCueIcon {
-  display: inline-grid;
   flex: 0 0 auto;
-  width: 19px;
-  height: 19px;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--gold);
-  color: #fff;
-  font-size: 0.82rem;
-  font-weight: 600;
-  line-height: 1;
+  width: 18px;
+  height: 18px;
 }
 
 .badgeGrid {
@@ -309,30 +301,53 @@ a.previewFrame:hover { border-color: var(--gold); transform: translateY(-2px); }
   object-fit: contain;
 }
 
+.plusIcon {
+  position: relative;
+  display: inline-block;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--sage);
+}
+
+.plusIcon::before,
+.plusIcon::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: 9px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: #fff;
+  content: "";
+  transform: translate(-50%, -50%);
+}
+
+.plusIcon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
 .badgeActionIndicator {
   position: absolute;
   right: 0.12rem;
   bottom: 0.12rem;
-  display: grid;
-  width: 34px;
-  height: 34px;
-  place-items: center;
+  width: 26px;
+  height: 26px;
   border: 2px solid var(--bg-card);
-  border-radius: 50%;
-  background: var(--gold);
-  color: #fff;
-  font-size: 1.35rem;
-  font-weight: 500;
-  line-height: 1;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.16);
   pointer-events: none;
   transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
 .badgeButton:hover .badgeActionIndicator,
 .badgeButton:focus-visible .badgeActionIndicator {
-  transform: scale(1.1);
-  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.24);
+  transform: scale(1.07);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+[data-theme="dark"] .plusIcon::before,
+[data-theme="dark"] .plusIcon::after {
+  background: #101012;
 }
 
 .badgeLabel {
@@ -601,9 +616,8 @@ a.verifyButton:hover {
   .badgeActionIndicator {
     right: 0.08rem;
     bottom: 0.08rem;
-    width: 32px;
-    height: 32px;
-    font-size: 1.25rem;
+    width: 24px;
+    height: 24px;
   }
   .interactionCue { font-size: 0.7rem; }
 
