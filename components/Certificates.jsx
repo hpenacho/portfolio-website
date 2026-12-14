@@ -200,7 +200,7 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
                   </span>
                   <span className={styles.metaPill}>{FeaturedContent.dateRange}</span>
                   <span className={styles.interactionCue}>
-                    <span className={styles.interactionCueIcon} aria-hidden="true">+</span>
+                    <span className={`${styles.interactionCueIcon} ${styles.plusIcon}`} aria-hidden="true" />
                     {FeaturedContent.interactionHint}
                   </span>
                 </div>
@@ -233,7 +233,7 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
                             sizes="(max-width: 700px) 44vw, 128px"
                             className={styles.badgeImage}
                           />
-                          <span className={styles.badgeActionIndicator} aria-hidden="true">+</span>
+                          <span className={`${styles.badgeActionIndicator} ${styles.plusIcon}`} aria-hidden="true" />
                         </span>
                         <span className={styles.badgeLabel}>{badge.label}</span>
                       </button>
