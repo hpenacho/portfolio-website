@@ -128,10 +128,12 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
             aria-label={n8nFeaturedContent.featureAriaLabel}
           >
             <div className={styles.n8nFeatureMain}>
-              <div className={styles.n8nFeatureCopy}>
-                <span className={styles.n8nFeatureEyebrow}>{n8nFeaturedContent.eyebrow}</span>
-                <h3 className={styles.n8nFeatureTitle}>{n8nFeaturedContent.heading}</h3>
-                <p className={styles.n8nFeatureDescription}>{n8nFeaturedContent.summary}</p>
+              <div className={styles.n8nFeatureHeader}>
+                <div className={styles.n8nFeatureCopy}>
+                  <span className={styles.n8nFeatureEyebrow}>{n8nFeaturedContent.eyebrow}</span>
+                  <h3 className={styles.n8nFeatureTitle}>{n8nFeaturedContent.heading}</h3>
+                  <p className={styles.n8nFeatureDescription}>{n8nFeaturedContent.summary}</p>
+                </div>
                 <div className={styles.n8nFeatureMeta}>
                   <span className={styles.n8nMetaPill}>
                     <strong>{n8nFeaturedContent.badges.length}</strong> {n8nFeaturedContent.badgeCountLabel}
@@ -166,7 +168,7 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
                             alt=""
                             width={180}
                             height={180}
-                            sizes="(max-width: 700px) 44vw, 124px"
+                            sizes="(max-width: 700px) 44vw, 128px"
                             className={styles.n8nBadgeImage}
                           />
                           <span className={styles.n8nBadgePlus} aria-hidden="true">
@@ -195,12 +197,12 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
                     {activeN8nBadge.sections.length > 0 && (
                       <div className={styles.n8nDetailSections}>
                         {activeN8nBadge.sections.map(section => (
-                          <section className={styles.n8nDetailSection} key={section.heading}>
+                          <div className={styles.n8nDetailSection} key={section.heading}>
                             <h5>{section.heading}</h5>
                             <ul>
                               {section.items.map(item => <li key={item}>{item}</li>)}
                             </ul>
-                          </section>
+                          </div>
                         ))}
                       </div>
                     )}
