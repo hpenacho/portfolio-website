@@ -33,7 +33,7 @@ export const FeaturedContent = {
   badgeListAriaLabel: 'n8n course and pathway badges',
   eyebrow: 'Featured learning',
   heading: 'n8n learning achievements',
-  summary: 'Six completed badges across n8n courses and the Foundations Pathway.',
+  summary: 'Workflow automation, API integrations, AI agents and production-ready automation practices.',
   dateRange: 'November–December 2026',
   badgeCountLabel: 'badges',
   interactionHint: 'Select a badge to view details',
@@ -44,7 +44,8 @@ export const FeaturedContent = {
   badges: [
     {
       id: 'foundations',
-      label: 'Foundations Pathway',
+      label: 'Foundations',
+      typeLabel: 'Pathway',
       buttonLabel: 'View course details: Foundations Pathway',
       title: 'Foundations Pathway',
       kind: 'Pathway completion',
