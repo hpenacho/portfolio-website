@@ -68,15 +68,15 @@ function CredentialRow({ item }) {
 }
 
 export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENTIAL_LIMIT }) {
-  const [activeN8nBadgeId, setActiveN8nBadgeId] = useState(null);
-  const n8nFeatureRef = useRef(null);
-  const badgeModalRef = useRef(null);
+  const [selectedBadgeId, setSelectedBadgeId] = useState(null);
+  const featuredCardRef = useRef(null);
+  const modalRef = useRef(null);
   const lastBadgeTriggerRef = useRef(null);
   const touchStartRef = useRef(null);
-  const activeN8nBadge = FeaturedContent.badges.find(badge => badge.id === activeN8nBadgeId) || null;
+  const selectedBadge = FeaturedContent.badges.find(badge => badge.id === selectedBadgeId) || null;
 
   useEffect(() => {
-    if (!activeN8nBadgeId) return undefined;
+    if (!selectedBadgeId) return undefined;
 
     const previousOverflow = document.body.style.overflow;
     const previouslyFocused = document.activeElement;
@@ -88,32 +88,32 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
 
     if (appRoot) {
       appRoot.style.transition = 'filter 260ms ease';
-      appRoot.style.filter = 'blur(8px)';
+      appRoot.style.filter = 'blur(3px)';
     }
 
-    badgeModalRef.current?.focus();
+    modalRef.current?.focus();
 
     const handleKeyDown = event => {
       if (event.key === 'Escape') {
-        setActiveN8nBadgeId(null);
+        setSelectedBadgeId(null);
         return;
       }
 
-      if (event.key !== 'Tab' || !badgeModalRef.current) return;
+      if (event.key !== 'Tab' || !modalRef.current) return;
 
-      const focusable = badgeModalRef.current.querySelectorAll(
+      const focusable = modalRef.current.querySelectorAll(
         'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
       );
       if (!focusable.length) {
         event.preventDefault();
-        badgeModalRef.current.focus();
+        modalRef.current.focus();
         return;
       }
 
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
 
-      if (event.shiftKey && (document.activeElement === first || document.activeElement === badgeModalRef.current)) {
+      if (event.shiftKey && (document.activeElement === first || document.activeElement === modalRef.current)) {
         event.preventDefault();
         last.focus();
       } else if (!event.shiftKey && document.activeElement === last) {
@@ -134,10 +134,10 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
       if (focusTarget && typeof focusTarget.focus === 'function') focusTarget.focus();
       lastBadgeTriggerRef.current = null;
     };
-  }, [activeN8nBadgeId]);
+  }, [selectedBadgeId]);
 
-  const handleN8nFeatureClick = event => {
-    if (!event.target.closest('[data-n8n-badge-trigger]')) setActiveN8nBadgeId(null);
+  const handleFeaturedCardClick = event => {
+    if (!event.target.closest('[data-n8n-badge-trigger]')) setSelectedBadgeId(null);
   };
 
   const handleBadgeSwipeStart = event => {
@@ -152,7 +152,7 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
     const deltaY = Math.abs(touch.clientY - touchStartRef.current.y);
     touchStartRef.current = null;
 
-    if (Math.max(deltaX, deltaY) > 48) setActiveN8nBadgeId(null);
+    if (Math.max(deltaX, deltaY) > 48) setSelectedBadgeId(null);
   };
 
   const availableCredentials = archive
@@ -182,9 +182,9 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
 
         {!archive && (
           <article
-            ref={n8nFeatureRef}
+            ref={featuredCardRef}
             className={styles.n8nFeature}
-            onClick={handleN8nFeatureClick}
+            onClick={handleFeaturedCardClick}
             aria-label={FeaturedContent.featureAriaLabel}
           >
             <div className={styles.n8nFeatureMain}>
@@ -209,7 +209,7 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
                 </p>
                 <div className={styles.n8nBadgeGrid} aria-label={FeaturedContent.badgeListAriaLabel}>
                   {FeaturedContent.badges.map(badge => {
-                    const selected = activeN8nBadgeId === badge.id;
+                    const selected = selectedBadgeId === badge.id;
                     return (
                       <button
                         key={badge.id}
@@ -222,7 +222,7 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
                         aria-pressed={selected}
                         onClick={event => {
                           lastBadgeTriggerRef.current = event.currentTarget;
-                          setActiveN8nBadgeId(current => current === badge.id ? null : badge.id);
+                          setSelectedBadgeId(current => current === badge.id ? null : badge.id);
                         }}
                       >
                         <span className={styles.n8nBadgeImageWrap}>
@@ -246,29 +246,29 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
               </div>
             </div>
 
-            {activeN8nBadge && typeof document !== 'undefined' && createPortal(
+            {selectedBadge && typeof document !== 'undefined' && createPortal(
               <div
                 className={styles.n8nBadgeModalBackdrop}
-                onClick={() => setActiveN8nBadgeId(null)}
+                onClick={() => setSelectedBadgeId(null)}
                 onTouchStart={handleBadgeSwipeStart}
                 onTouchEnd={handleBadgeSwipeEnd}
                 onTouchCancel={() => { touchStartRef.current = null; }}
               >
                 <div
-                  ref={badgeModalRef}
+                  ref={modalRef}
                   className={styles.n8nBadgeModal}
                   id="n8n-badge-modal"
                   role="dialog"
                   aria-modal="true"
                   aria-labelledby="n8n-badge-modal-title"
                   tabIndex={-1}
-                  onClick={() => setActiveN8nBadgeId(null)}
+                  onClick={() => setSelectedBadgeId(null)}
                 >
                   <div className={styles.n8nBadgeModalHeader}>
                     <div className={styles.n8nBadgeModalArtwork}>
                       <Image
-                        src={activeN8nBadge.image}
-                        alt={activeN8nBadge.title}
+                        src={selectedBadge.image}
+                        alt={selectedBadge.title}
                         width={240}
                         height={240}
                         sizes="(max-width: 700px) 112px, 210px"
@@ -278,18 +278,18 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
                     </div>
 
                     <div className={styles.n8nBadgeModalCopy}>
-                      <span className={styles.n8nDetailKind}>{activeN8nBadge.kind}</span>
-                      <h3 id="n8n-badge-modal-title">{activeN8nBadge.title}</h3>
+                      <span className={styles.n8nDetailKind}>{selectedBadge.kind}</span>
+                      <h3 id="n8n-badge-modal-title">{selectedBadge.title}</h3>
                       <p className={styles.n8nBadgeModalDate}>
-                        {FeaturedContent.completedLabel} {activeN8nBadge.completed}
+                        {FeaturedContent.completedLabel} {selectedBadge.completed}
                       </p>
-                      <p className={styles.n8nDetailIntroduction}>{activeN8nBadge.introduction}</p>
+                      <p className={styles.n8nDetailIntroduction}>{selectedBadge.introduction}</p>
                     </div>
                   </div>
 
-                  {activeN8nBadge.sections.length > 0 && (
+                  {selectedBadge.sections.length > 0 && (
                     <div className={styles.n8nDetailSections}>
-                      {activeN8nBadge.sections.map(section => (
+                      {selectedBadge.sections.map(section => (
                         <div className={styles.n8nDetailSection} key={section.heading}>
                           <h4>{section.heading}</h4>
                           <ul>
@@ -301,10 +301,10 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
                   )}
 
                   <div className={styles.n8nBadgeModalActions}>
-                    {activeN8nBadge.accredibleUrl ? (
+                    {selectedBadge.accredibleUrl ? (
                       <a
                         className={styles.n8nVerifyButton}
-                        href={activeN8nBadge.accredibleUrl}
+                        href={selectedBadge.accredibleUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                       >
