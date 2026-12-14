@@ -149,3 +149,441 @@ a.previewFrame:hover { border-color: var(--gold); transform: translateY(-2px); }
   .previewFrame { max-width: 68px; }
   .credentialDescription { display: none; }
 }
+
+
+/* Featured n8n learning achievement */
+.n8nFeature {
+  overflow: hidden;
+  margin-bottom: 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card);
+}
+
+.n8nFeatureMain {
+  display: grid;
+  grid-template-columns: minmax(205px, 230px) minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1rem 0.9rem;
+}
+
+.n8nFeatureCopy { min-width: 0; }
+
+.n8nFeatureEyebrow {
+  display: inline-block;
+  margin-bottom: 0.3rem;
+  color: var(--gold);
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.n8nFeatureTitle {
+  margin: 0 0 0.3rem;
+  color: var(--text-1);
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 1.18rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.n8nFeatureDescription {
+  color: var(--text-2);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.n8nFeatureMeta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.7rem;
+}
+
+.n8nMetaPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  background: var(--bg);
+  color: var(--text-2);
+  font-size: 0.65rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.n8nMetaPill strong { color: var(--text-1); }
+
+.n8nBadgeArea { min-width: 0; }
+
+.n8nInteractionHint {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  margin: 0 0.15rem 0.35rem;
+  color: var(--text-3);
+  font-size: 0.68rem;
+  line-height: 1.3;
+}
+
+.n8nHintIcon,
+.n8nBadgeAffordance {
+  display: inline-grid;
+  flex: 0 0 auto;
+  width: 17px;
+  height: 17px;
+  place-items: center;
+  border: 1px solid var(--border-hi);
+  border-radius: 50%;
+  color: var(--gold);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.n8nBadgeGrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: start;
+  gap: 0.2rem;
+}
+
+.n8nBadgeButton {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.22rem;
+  padding: 0.25rem 0.12rem 0.35rem;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-2);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+}
+
+.n8nBadgeArt,
+.n8nDetailArt {
+  display: block;
+  flex: 0 0 auto;
+  width: clamp(72px, 7.7vw, 86px);
+  height: clamp(72px, 7.7vw, 86px);
+  background-image: url('/certificateBadges/n8n-badges.svg');
+  background-repeat: no-repeat;
+  background-size: 600% 100%;
+}
+
+.n8nBadgeLabel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.22rem;
+  width: 100%;
+  min-height: 2.4em;
+  color: var(--text-2);
+  font-size: 0.7rem;
+  font-weight: 650;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.n8nBadgeAffordance {
+  width: 14px;
+  height: 14px;
+  border-color: var(--border);
+  background: var(--gold-pale);
+  font-size: 0.68rem;
+}
+
+.n8nBadgeButton:hover {
+  z-index: 2;
+  transform: scale(1.055);
+  border-color: rgba(183, 65, 14, 0.22);
+  background: #FFFCF8;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.07);
+}
+
+.n8nBadgeButton:focus-visible {
+  z-index: 3;
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.n8nBadgeButton[aria-pressed="true"] {
+  z-index: 2;
+  border-color: rgba(183, 65, 14, 0.38);
+  background: #FFF8F1;
+  box-shadow: inset 0 0 0 1px rgba(183, 65, 14, 0.06);
+}
+
+.n8nBadgeButton[aria-pressed="true"] .n8nBadgeAffordance {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: #fff;
+}
+
+.n8nBadgeGrid:has(.n8nBadgeButton[aria-pressed="true"]) .n8nBadgeButton:not([aria-pressed="true"]) {
+  opacity: 0.62;
+}
+
+.n8nBadgeDetails {
+  max-height: 0;
+  overflow: hidden;
+  border-top: 0 solid var(--border);
+  transition: max-height 0.25s ease, border-top-width 0.25s ease;
+}
+
+.n8nBadgeDetailsOpen {
+  max-height: 190px;
+  border-top-width: 1px;
+}
+
+.n8nBadgeDetailsContent {
+  display: grid;
+  grid-template-columns: 66px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0 1rem;
+  opacity: 0;
+  transform: translateY(-5px);
+  transition: opacity 0.18s ease 0.04s, transform 0.18s ease 0.04s, padding 0.18s ease;
+}
+
+.n8nBadgeDetailsOpen .n8nBadgeDetailsContent {
+  padding: 0.65rem 1rem 0.75rem;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.n8nDetailArt {
+  width: 66px;
+  height: 66px;
+}
+
+.n8nDetailCopy { min-width: 0; }
+
+.n8nDetailKind {
+  display: block;
+  margin-bottom: 0.15rem;
+  color: var(--gold);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.n8nDetailCopy h4 {
+  margin: 0 0 0.18rem;
+  color: var(--text-1);
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.n8nDetailCopy p {
+  max-width: 620px;
+  color: var(--text-2);
+  font-size: 0.77rem;
+  line-height: 1.45;
+}
+
+.n8nDetailDate {
+  color: var(--text-3);
+  font-size: 0.68rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.n8nVerifyButton,
+.n8nVerifyButtonDisabled {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 34px;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--gold);
+  border-radius: 7px;
+  background: var(--gold-pale);
+  color: var(--gold);
+  font-family: inherit;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.n8nVerifyButton:hover {
+  transform: translateY(-1px);
+  background: var(--gold);
+  color: #fff;
+}
+
+.n8nVerifyButton:focus-visible,
+.n8nVerifyButtonDisabled:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.n8nVerifyButtonDisabled {
+  border-color: var(--border-hi);
+  background: var(--bg-surface);
+  color: var(--text-3);
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+@media (max-width: 760px) {
+  .n8nFeatureMain {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+    padding: 0.85rem;
+  }
+
+  .n8nFeatureCopy {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 0.7rem;
+    align-items: end;
+  }
+
+  .n8nFeatureEyebrow {
+    grid-column: 1 / -1;
+    margin-bottom: 0.2rem;
+  }
+
+  .n8nFeatureTitle { font-size: 1.15rem; }
+
+  .n8nFeatureDescription {
+    grid-column: 1;
+    margin-top: 0.2rem;
+    font-size: 0.75rem;
+  }
+
+  .n8nFeatureMeta {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+    justify-content: flex-end;
+    align-self: center;
+    margin-top: 0;
+  }
+
+  .n8nMetaPill {
+    padding: 0.25rem 0.4rem;
+    font-size: 0.62rem;
+  }
+
+  .n8nInteractionHint {
+    justify-content: flex-start;
+    margin: 0 0.05rem 0.35rem;
+    font-size: 0.69rem;
+  }
+
+  .n8nBadgeGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+
+  .n8nBadgeButton {
+    display: grid;
+    grid-template-columns: 66px minmax(0, 1fr) 18px;
+    align-items: center;
+    justify-items: start;
+    gap: 0.45rem;
+    min-height: 76px;
+    padding: 0.35rem 0.45rem;
+    border-color: var(--border);
+    background: #FFFEFC;
+  }
+
+  .n8nBadgeArt {
+    width: 64px;
+    height: 64px;
+  }
+
+  .n8nBadgeLabel {
+    justify-content: flex-start;
+    min-height: 0;
+    font-size: 0.76rem;
+    line-height: 1.22;
+    text-align: left;
+  }
+
+  .n8nBadgeAffordance {
+    width: 17px;
+    height: 17px;
+    font-size: 0.78rem;
+  }
+
+  .n8nBadgeButton:hover { transform: none; }
+  .n8nBadgeButton:active { background: #FFF8F1; }
+
+  .n8nBadgeDetailsOpen { max-height: 240px; }
+
+  .n8nBadgeDetailsContent {
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 0.55rem 0.7rem;
+  }
+
+  .n8nBadgeDetailsOpen .n8nBadgeDetailsContent {
+    padding: 0.7rem 0.8rem 0.8rem;
+  }
+
+  .n8nDetailArt {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    width: 56px;
+    height: 56px;
+  }
+
+  .n8nDetailCopy { grid-column: 2; }
+  .n8nDetailCopy h4 { font-size: 0.9rem; }
+  .n8nDetailCopy p { font-size: 0.73rem; }
+
+  .n8nDetailDate {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: -0.2rem;
+    font-size: 0.68rem;
+    text-align: left;
+  }
+
+  .n8nVerifyButton,
+  .n8nVerifyButtonDisabled {
+    grid-column: 2;
+    justify-self: start;
+    min-height: 32px;
+    padding: 0.4rem 0.6rem;
+    font-size: 0.68rem;
+  }
+}
+
+@media (max-width: 390px) {
+  .n8nBadgeButton {
+    grid-template-columns: 56px minmax(0, 1fr) 17px;
+    gap: 0.35rem;
+    min-height: 68px;
+    padding: 0.3rem;
+  }
+
+  .n8nBadgeArt {
+    width: 55px;
+    height: 55px;
+  }
+
+  .n8nBadgeLabel { font-size: 0.7rem; }
+  .n8nBadgeAffordance { width: 16px; height: 16px; }
+}
