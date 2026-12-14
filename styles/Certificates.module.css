@@ -606,6 +606,8 @@ a.n8nVerifyButton:hover {
 
 @media (prefers-reduced-motion: reduce) {
   .n8nBadgeButton,
-  .n8nBadgeDetails,
-  .n8nBadgeDetailsContent { transition: none; }
+  .n8nBadgeModalBackdrop,
+  .n8nBadgeModal,
+  .n8nBadgeModalImage,
+  .n8nBadgeModalCopy { animation: none; transition: none; }
 }
