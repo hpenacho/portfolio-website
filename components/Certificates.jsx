@@ -211,7 +211,7 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
                         data-n8n-badge-trigger
                         aria-label={badge.buttonLabel}
                         aria-expanded={selected}
-                        aria-controls="n8n-badge-details"
+                        aria-controls="n8n-badge-modal"
                         aria-pressed={selected}
                         onClick={event => {
                           lastBadgeTriggerRef.current = event.currentTarget;
@@ -250,6 +250,7 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
                 <div
                   ref={badgeModalRef}
                   className={styles.n8nBadgeModal}
+                  id="n8n-badge-modal"
                   role="dialog"
                   aria-modal="true"
                   aria-labelledby="n8n-badge-modal-title"
