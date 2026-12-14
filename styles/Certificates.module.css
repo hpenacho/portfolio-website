@@ -288,10 +288,10 @@ a.previewFrame:hover { border-color: var(--gold); transform: translateY(-2px); }
 
 .badgeGrid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: start;
-  gap: 0.3rem;
-  padding: 0.35rem 0 0.4rem;
+  gap: 1rem 1.1rem;
+  padding: 0.55rem 0 0.55rem;
 }
 
 .badgeButton {
@@ -329,7 +329,7 @@ a.previewFrame:hover { border-color: var(--gold); transform: translateY(-2px); }
 .badgeImageWrap {
   position: relative;
   display: grid;
-  width: min(100%, 224px);
+  width: min(100%, 260px);
   aspect-ratio: 1;
   place-items: center;
 }
@@ -627,8 +627,11 @@ a.verifyButton:hover {
 }
 
 @media (max-width: 900px) and (min-width: 701px) {
-  .badgeGrid { gap: 0.2rem; }
-  .badgeImageWrap { width: min(100%, 150px); }
+  .badgeGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem;
+  }
+  .badgeImageWrap { width: min(100%, 220px); }
   .badgeLabel { font-size: 0.76rem; }
 }
 
@@ -660,7 +663,7 @@ a.verifyButton:hover {
     padding: 0.45rem 0.1rem 0.45rem;
   }
   .badgeButton { padding: 0.4rem 0.3rem 0.5rem; }
-  .badgeImageWrap { width: min(100%, 200px); }
+  .badgeImageWrap { width: min(100%, 220px); }
   .badgeLabel { font-size: 0.9rem; }
   .badgeActionIndicator {
     right: 0.08rem;
