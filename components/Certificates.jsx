@@ -167,16 +167,14 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
     <section id="certificates" className={`${styles.section} ${archive ? styles.archiveSection : ''}`}>
       <div className="container">
         <div className={styles.sectionHeading}>
-          <span className="eyebrow">Professional development</span>
+          <span className="eyebrow">{FeaturedContent.sectionEyebrow}</span>
           {archive ? (
-            <h1 className={styles.heading}>Courses &amp; Certificates</h1>
+            <h1 className={styles.heading}>{FeaturedContent.archiveHeading}</h1>
           ) : (
-            <h2 className={styles.heading}>Professional Development</h2>
+            <h2 className={styles.heading}>{FeaturedContent.sectionHeading}</h2>
           )}
           <p className={styles.intro}>
-            {archive
-              ? 'A collection of courses and certificates covering AI, integrations and workflow automation.'
-              : 'Selected learning in AI, automation and integrations.'}
+            {archive ? FeaturedContent.archiveSummary : FeaturedContent.sectionSummary}
           </p>
         </div>
 
