@@ -39,6 +39,7 @@ export const n8nFeaturedContent = {
   completedLabel: 'Completed',
   verifyLabel: 'Verify on Accredible',
   missingUrlHint: 'Add this badge’s public Accredible URL in data/content.js',
+  modalDismissHint: 'Click or swipe anywhere to return to the badges',
   badges: [
     {
       id: 'quickstart',
@@ -76,7 +77,7 @@ export const n8nFeaturedContent = {
       title: 'n8n101 — Essentials: Your First Workflows',
       kind: 'Course completion',
       completed: '21 November 2026',
-      image: '/badges/n8nEssentials.png',
+      image: '/badges/n8n_Essentials.png',
       accredibleUrl: 'https://badges.n8n.io/88dad208-dd70-4bb5-8d58-78c79b8ee1ae',
       introduction: 'Built workflows in n8n and developed a practical understanding of how data moves between nodes. Learned to use triggers, expressions, data transformation and credentials to automate real-world tasks, establishing a foundation for building more advanced workflows and automation solutions.',
       sections: [],
