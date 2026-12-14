@@ -137,7 +137,7 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
   }, [selectedBadgeId]);
 
   const handleFeaturedCardClick = event => {
-    if (!event.target.closest('[data-n8n-badge-trigger]')) setSelectedBadgeId(null);
+    if (!event.target.closest('[data-badge-trigger]')) setSelectedBadgeId(null);
   };
 
   const handleBadgeSwipeStart = event => {
@@ -215,7 +215,7 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
                         key={badge.id}
                         type="button"
                         className={styles.badgeButton}
-                        data-n8n-badge-trigger
+                        data-badge-trigger
                         aria-label={badge.buttonLabel}
                         aria-expanded={selected}
                         aria-controls="featured-badge-modal"
