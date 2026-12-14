@@ -285,8 +285,8 @@ a.previewFrame:hover { border-color: var(--gold); transform: translateY(-2px); }
 .n8nBadgeButton:hover {
   z-index: 3;
   transform: translateY(-3px) scale(1.13);
-  border-color: rgba(183, 65, 14, 0.26);
-  background: #FFFCF8;
+  border-color: var(--gold-glow);
+  background: var(--bg-surface);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.09);
 }
 
@@ -335,9 +335,9 @@ a.previewFrame:hover { border-color: var(--gold); transform: translateY(-2px); }
 
 .n8nBadgeButton[aria-pressed="true"] {
   z-index: 2;
-  border-color: rgba(183, 65, 14, 0.42);
-  background: #FFF8F1;
-  box-shadow: inset 0 0 0 1px rgba(183, 65, 14, 0.07);
+  border-color: var(--gold);
+  background: var(--gold-pale);
+  box-shadow: inset 0 0 0 1px var(--gold-pale);
 }
 
 .n8nBadgeButton[aria-pressed="true"] .n8nBadgeLabel { color: var(--text-1); }
