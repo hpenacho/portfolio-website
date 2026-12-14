@@ -38,10 +38,9 @@ export const FeaturedContent = {
   summary: 'Workflow design · API integrations · AI agents · Testing & production readiness',
   dateRange: 'November–December 2026',
   badgeCountLabel: 'badges',
-  interactionHint: 'Select a badge to view details',
+  interactionHint: 'Press a badge to view details',
   completedLabel: 'Completed',
   verifyLabel: 'Verify on Accredible',
-  missingUrlHint: 'Add this badge’s public Accredible URL in data/content.js',
   modalDismissHint: 'Click or swipe anywhere to return to the badges',
   badges: [
     {
