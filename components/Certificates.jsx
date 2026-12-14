@@ -184,15 +184,28 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
             <div className={styles.featuredCardMain}>
               <div className={styles.featuredCardHeader}>
                 <div className={styles.featuredCardCopy}>
-                  <span className={styles.featuredEyebrow}>{FeaturedContent.eyebrow}</span>
+                  <div className={styles.featuredEyebrowRow}>
+                    <span className={styles.featuredEyebrow}>{FeaturedContent.eyebrow}</span>
+                    <div className={styles.featuredActions}>
+                      <span className={styles.interactionCue}>
+                        <span className={`${styles.interactionCueIcon} ${styles.plusIcon}`} aria-hidden="true">+</span>
+                        {FeaturedContent.interactionHint}
+                      </span>
+                      <a
+                        className={styles.linkedinPostLink}
+                        href={FeaturedContent.linkedinPostUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="View the n8n achievements post on LinkedIn"
+                      >
+                        <span className={styles.linkedinPostMark} aria-hidden="true">in</span>
+                        {FeaturedContent.linkedinPostLabel}
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    </div>
+                  </div>
                   <h3 className={styles.featuredTitle}>{FeaturedContent.heading}</h3>
                   <p className={styles.featuredDescription}>{FeaturedContent.summary}</p>
-                </div>
-                <div className={styles.featuredMeta}>
-                  <span className={styles.interactionCue}>
-                    <span className={`${styles.interactionCueIcon} ${styles.plusIcon}`} aria-hidden="true">+</span>
-                    {FeaturedContent.interactionHint}
-                  </span>
                 </div>
               </div>
 
