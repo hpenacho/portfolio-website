@@ -352,80 +352,115 @@ a.previewFrame:hover { border-color: var(--gold); transform: translateY(-2px); }
   opacity: 0.68;
 }
 
-.n8nBadgeDetails {
-  max-height: 0;
-  overflow: hidden;
-  border-top: 0 solid var(--border);
-  transition: max-height 0.28s ease, border-top-width 0.28s ease;
+.n8nBadgeModalBackdrop {
+  position: fixed;
+  z-index: 1400;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  overflow-y: auto;
+  background: rgba(7, 8, 11, 0.86);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+  animation: n8nModalFadeIn 0.24s ease both;
+  touch-action: pan-y;
 }
 
-.n8nBadgeDetailsOpen {
-  max-height: 1600px;
-  border-top-width: 1px;
+.n8nBadgeModal {
+  width: min(780px, 100%);
+  max-height: min(92dvh, 920px);
+  overflow-y: auto;
+  padding: 1.5rem 2rem 1.35rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 18px;
+  background: linear-gradient(160deg, #202126 0%, #17181c 68%);
+  color: #f5f2ec;
+  text-align: center;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.48);
+  outline: none;
+  cursor: pointer;
+  animation: n8nModalLiftIn 0.34s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
-.n8nBadgeDetailsContent {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: start;
-  gap: 1rem;
-  padding: 0 1rem;
-  opacity: 0;
-  transform: translateY(-5px);
-  transition: opacity 0.2s ease 0.04s, transform 0.2s ease 0.04s, padding 0.2s ease;
+.n8nBadgeModalArtwork {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 210px;
+  margin: 0 auto 0.7rem;
 }
 
-.n8nBadgeDetailsOpen .n8nBadgeDetailsContent {
-  padding: 0.85rem 1rem 1rem;
-  opacity: 1;
-  transform: translateY(0);
+.n8nBadgeModalImage {
+  display: block;
+  width: min(220px, 40vw);
+  height: auto;
+  max-height: 220px;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.35));
+  animation: n8nBadgeCenterStage 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.04s both;
 }
 
-.n8nDetailCopy { min-width: 0; }
+.n8nBadgeModalCopy {
+  animation: n8nModalTextIn 0.34s ease 0.12s both;
+}
 
 .n8nDetailKind {
   display: block;
-  margin-bottom: 0.18rem;
-  color: var(--gold);
-  font-size: 0.66rem;
+  margin-bottom: 0.3rem;
+  color: #d58a69;
+  font-size: 0.68rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
 }
 
-.n8nDetailCopy h4 {
-  margin: 0 0 0.25rem;
-  color: var(--text-1);
+.n8nBadgeModalCopy h3 {
+  margin: 0 auto 0.2rem;
+  color: #fffaf3;
   font-family: var(--font-playfair), Georgia, serif;
-  font-size: 1.08rem;
+  font-size: clamp(1.25rem, 3vw, 1.65rem);
   font-weight: 600;
   line-height: 1.25;
 }
 
+.n8nBadgeModalDate {
+  margin: 0 0 0.9rem;
+  color: rgba(245, 242, 236, 0.58);
+  font-size: 0.75rem;
+}
+
 .n8nDetailIntroduction {
-  max-width: 800px;
-  margin: 0 0 0.75rem;
-  color: var(--text-2);
-  font-size: 0.84rem;
-  line-height: 1.55;
+  max-width: 690px;
+  margin: 0 auto 1rem;
+  color: rgba(245, 242, 236, 0.82);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  text-align: left;
 }
 
 .n8nDetailSections {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: start;
-  gap: 0.8rem 1rem;
+  gap: 0.65rem;
+  margin: 0 0 1.05rem;
+  text-align: left;
 }
 
 .n8nDetailSection {
   min-width: 0;
   margin: 0;
-  padding: 0;
+  padding: 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.045);
 }
 
-.n8nDetailSection h5 {
-  margin: 0 0 0.25rem;
-  color: var(--text-1);
+.n8nDetailSection h4 {
+  margin: 0 0 0.4rem;
+  color: #fffaf3;
   font-size: 0.8rem;
   font-weight: 700;
   line-height: 1.3;
@@ -438,25 +473,10 @@ a.previewFrame:hover { border-color: var(--gold); transform: translateY(-2px); }
 }
 
 .n8nDetailSection li {
-  margin: 0 0 0.22rem;
-  color: var(--text-2);
-  font-size: 0.78rem;
-  line-height: 1.45;
-}
-
-.n8nDetailActions {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.6rem;
-  padding-top: 0.1rem;
-}
-
-.n8nDetailDate {
-  color: var(--text-3);
-  font-size: 0.7rem;
-  text-align: right;
-  white-space: nowrap;
+  margin: 0 0 0.3rem;
+  color: rgba(245, 242, 236, 0.76);
+  font-size: 0.76rem;
+  line-height: 1.48;
 }
 
 .n8nVerifyButton,
@@ -464,34 +484,62 @@ a.previewFrame:hover { border-color: var(--gold); transform: translateY(-2px); }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.42rem;
-  min-height: 38px;
-  padding: 0.5rem 0.8rem;
-  border: 1px solid var(--border-hi);
-  border-radius: 7px;
-  background: var(--bg-card);
-  color: var(--gold);
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid rgba(213, 138, 105, 0.55);
+  border-radius: 8px;
+  background: rgba(213, 138, 105, 0.1);
+  color: #e6a180;
   font-family: inherit;
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 650;
   text-decoration: none;
   white-space: nowrap;
-  transition: border-color 0.2s, color 0.2s, background 0.2s;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 a.n8nVerifyButton:hover {
-  border-color: var(--gold);
-  color: var(--coral);
+  border-color: #e6a180;
+  background: rgba(213, 138, 105, 0.18);
+  color: #ffd1b9;
 }
 
 .n8nVerifyButton:focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid #e6a180;
   outline-offset: 3px;
 }
 
 .n8nVerifyButtonDisabled {
   opacity: 0.55;
   cursor: not-allowed;
+}
+
+.n8nBadgeModalHint {
+  margin: 0.85rem 0 0;
+  color: rgba(245, 242, 236, 0.42);
+  font-size: 0.68rem;
+  line-height: 1.4;
+}
+
+@keyframes n8nModalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes n8nModalLiftIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.975); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes n8nBadgeCenterStage {
+  from { opacity: 0; transform: translateY(12px) scale(0.72) rotate(-2deg); }
+  to { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
+}
+
+@keyframes n8nModalTextIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @media (max-width: 900px) and (min-width: 701px) {
@@ -527,18 +575,31 @@ a.n8nVerifyButton:hover {
   .n8nBadgeImageWrap { width: min(100%, 148px); }
   .n8nBadgeLabel { font-size: 0.9rem; }
   .n8nBadgePlus { width: 27px; height: 27px; }
-  .n8nBadgeDetailsOpen { max-height: 2000px; }
-  .n8nBadgeDetailsContent {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.75rem;
+  .n8nBadgeModalBackdrop { padding: 0.65rem; }
+  .n8nBadgeModal {
+    width: 100%;
+    max-height: calc(100dvh - 1.3rem);
+    padding: 1.05rem 1rem 1rem;
+    border-radius: 15px;
   }
-  .n8nDetailCopy h4 { font-size: 1.12rem; }
-  .n8nDetailIntroduction { font-size: 0.88rem; }
-  .n8nDetailSections { grid-template-columns: 1fr; gap: 0.65rem; }
-  .n8nDetailSection h5 { font-size: 0.86rem; }
-  .n8nDetailSection li { font-size: 0.84rem; }
-  .n8nDetailActions { align-items: stretch; }
-  .n8nDetailDate { text-align: left; }
+  .n8nBadgeModalArtwork {
+    min-height: 150px;
+    margin-bottom: 0.45rem;
+  }
+  .n8nBadgeModalImage {
+    width: min(172px, 48vw);
+    max-height: 172px;
+  }
+  .n8nBadgeModalDate { margin-bottom: 0.75rem; }
+  .n8nDetailIntroduction { font-size: 0.85rem; }
+  .n8nDetailSections {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+  }
+  .n8nDetailSection { padding: 0.7rem 0.75rem; }
+  .n8nDetailSection h4 { font-size: 0.82rem; }
+  .n8nDetailSection li { font-size: 0.8rem; }
   .n8nVerifyButton,
   .n8nVerifyButtonDisabled { width: 100%; }
 }
