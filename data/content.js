@@ -27,65 +27,160 @@ export const person = {
   },
 };
 
-export const n8nFeaturedBadges = [
-      {
-    id: 'pathway',
-    title: 'Foundations Pathway',
-    shortTitle: 'Foundations Pathway',
-    completed: '28 November 2026',
-    image: '/badges/n8n_FoundationsPathway.png',
-    description: 'Completed the n8n Foundations learning pathway, bringing together the core concepts covered in the course sequence.',
-    accredibleUrl: 'https://badges.n8n.io/56cd78b5-d514-4a6e-a2b0-1829bb3feabf',
-  },
+export const n8nFeaturedContent = {
+  eyebrow: 'Featured learning',
+  heading: 'n8n learning achievements',
+  summary: 'Six completed badges across n8n courses and the Foundations Pathway.',
+  badgeCountLabel: 'badges',
+  interactionHint: 'Hover and click a badge for course details',
+  completedLabel: 'Completed',
+  verifyLabel: 'Verify on Accredible',
+  badges: [
     {
-    id: 'quickstart',
-    title: 'n8n Quickstart',
-    shortTitle: 'Quickstart',
-    completed: '19 November 2026',
-    image: '/badges/n8n_Quickstart.png',
-    description: 'A practical introduction to n8n, building a first workflow and understanding the core workflow-building experience.',
-    accredibleUrl: 'https://badges.n8n.io/d2233eed-f50d-4bae-a8b7-e3327e48d6ca#acc.ZDlK21iy',
-  },
-
-  {
-    id: 'essentials',
-    title: 'Essentials: Your First Workflows',
-    shortTitle: 'Essentials',
-    completed: '21 November 2026',
-    image: '/badges/n8nEssentials.png',
-    description: 'Learned the foundations of building workflows in n8n, connecting steps and automating repeatable tasks.',
-    accredibleUrl: 'https://badges.n8n.io/88dad208-dd70-4bb5-8d58-78c79b8ee1ae',
-  },
-  {
-    id: 'integrations',
-    title: 'Integrations: APIs & Connected',
-    shortTitle: 'Integrations',
-    completed: '26 November 2026',
-    image: '/badges/n8n_Integrations.png',
-    description: 'Focused on connecting services and working with APIs to move data between systems and build connected automations.',
-    accredibleUrl: 'https://badges.n8n.io/20f270d5-4684-486b-a64f-cb223d661721',
-  },
-
-  {
-    id: 'in-practice',
-    title: 'In Practice: AI, Testing & Best Practices',
-    shortTitle: 'AI & Best Practices',
-    completed: '28 November 2026',
-    image: '/badges/n8n_InPracticeAI.png',
-    description: 'Explored practical AI workflows, testing approaches and practices for making automations more reliable.',
-    accredibleUrl: 'https://badges.n8n.io/dba7d6e8-99c4-4942-bc4b-b7885dcf5209',
-  },
-  {
-    id: 'agents',
-    title: 'Introduction to Agents',
-    shortTitle: 'Introduction to Agents',
-    completed: '1 December 2026',
-    image: '/badges/n8n_IntroductionToAgents.png',
-    description: 'An introduction to agentic workflows in n8n and how AI agents can use tools and connected services to complete tasks.',
-    accredibleUrl: 'https://badges.n8n.io/dba7d6e8-99c4-4942-bc4b-b7885dcf5209',
-  },
-
-];
+      id: 'quickstart',
+      label: 'Quickstart',
+      title: 'n8n Quickstart (QS101)',
+      kind: 'Course completion',
+      completed: '19 November 2026',
+      image: '/badges/n8n_Quickstart.png',
+      accredibleUrl: 'https://badges.n8n.io/d2233eed-f50d-4bae-a8b7-e3327e48d6ca#acc.ZDlK21iy',
+      introduction: 'Hands-on n8n certification in workflow automation. Core competencies validated:',
+      sections: [
+        {
+          heading: 'Automation',
+          items: ['Triggers, scheduling, HTTP requests, API integration, and API credentials.'],
+        },
+        {
+          heading: 'Data',
+          items: ['JSON transformation, splitting, merging, filtering, summarizing, and Data Tables.'],
+        },
+        {
+          heading: 'Resilience',
+          items: ['Error handling and error workflows.'],
+        },
+        {
+          heading: 'AI agent development',
+          items: ['Chat models, memory, tool connections, and system prompts.'],
+        },
+      ],
+    },
+    {
+      id: 'essentials',
+      label: 'Essentials',
+      title: 'n8n101 — Essentials: Your First Workflows',
+      kind: 'Course completion',
+      completed: '21 November 2026',
+      image: '/badges/n8nEssentials.png',
+      accredibleUrl: 'https://badges.n8n.io/88dad208-dd70-4bb5-8d58-78c79b8ee1ae',
+      introduction: 'Built workflows in n8n and developed a practical understanding of how data moves between nodes. Learned to use triggers, expressions, data transformation and credentials to automate real-world tasks, establishing a foundation for building more advanced workflows and automation solutions.',
+      sections: [],
+    },
+    {
+      id: 'integrations',
+      label: 'Integrations',
+      title: 'n8n102 — Integrations: APIs & Connected Workflows',
+      kind: 'Course completion',
+      completed: '26 November 2026',
+      image: '/badges/n8n_Integrations.png',
+      accredibleUrl: 'https://badges.n8n.io/20f270d5-4684-486b-a64f-cb223d661721',
+      introduction: 'Core competencies validated:',
+      sections: [
+        {
+          heading: 'API & security',
+          items: ['REST APIs, HTTP methods, OAuth2/Bearer Auth, and pagination.'],
+        },
+        {
+          heading: 'Control flow',
+          items: ['IF/Switch routing, Loop batching, modular Sub-workflows, and Error Triggers.'],
+        },
+        {
+          heading: 'Data processing',
+          items: ['Merging, aggregating, splitting, and transforming complex datasets.'],
+        },
+        {
+          heading: 'Custom logic',
+          items: ['Webhook-driven integrations and custom JavaScript/Python via the Code node.'],
+        },
+        {
+          heading: 'Architecture',
+          items: ['Secure credential management and persistent data storage with Data Tables.'],
+        },
+      ],
+    },
+    {
+      id: 'foundations',
+      label: 'Foundations Pathway',
+      title: 'Foundations Pathway',
+      kind: 'Pathway completion',
+      completed: '28 November 2026',
+      image: '/badges/n8n_FoundationsPathway.png',
+      accredibleUrl: 'https://badges.n8n.io/56cd78b5-d514-4a6e-a2b0-1829bb3feabf',
+      introduction: 'Pathway certification confirming full completion of all three n8n Foundations courses (Essentials, Integrations, In Practice). Validates the entire lifecycle of production-ready workflow orchestration:',
+      sections: [
+        {
+          heading: 'Core & data',
+          items: ['Data mapping, triggers, expressions, JSON, binary data, pagination, and Data Tables.'],
+        },
+        {
+          heading: 'Integration',
+          items: ['API integration, HTTP requests, webhooks, auth, conditional logic, and sub-workflows.'],
+        },
+        {
+          heading: 'AI & reliability',
+          items: ['AI Agents, testing, debugging, error handling, and monitoring.'],
+        },
+      ],
+    },
+    {
+      id: 'in-practice',
+      label: 'In Practice',
+      title: 'n8n103 — In Practice: AI, Testing & Best Practices',
+      kind: 'Course completion',
+      completed: '28 November 2026',
+      image: '/badges/n8n_InPracticeAI.png',
+      accredibleUrl: 'https://badges.n8n.io/dba7d6e8-99c4-4942-bc4b-b7885dcf5209',
+      introduction: 'Advanced n8n certification in AI-powered workflow design, systematic testing, and production architecture.',
+      sections: [
+        {
+          heading: 'AI agents',
+          items: ['Configuring Agent nodes, memory, tools, chains vs. agents, and context-aware prompt design.'],
+        },
+        {
+          heading: 'Testing & debugging',
+          items: ['Pinned/mock data, execution log inspection, Try/Catch error handling, and Error Workflows.'],
+        },
+        {
+          heading: 'Production readiness',
+          items: ['Modular sub-workflows, folders/tags, naming conventions, documentation, publishing, scheduling, version control, and monitoring/recovery.'],
+        },
+      ],
+    },
+    {
+      id: 'agents',
+      label: 'Introduction to Agents',
+      title: 'n8n AI201: Introduction to Agents',
+      kind: 'Course completion',
+      completed: '1 December 2026',
+      image: '/badges/n8n_IntroductionToAgents.png',
+      accredibleUrl: 'https://badges.n8n.io/dba7d6e8-99c4-4942-bc4b-b7885dcf5209',
+      introduction: 'End-to-end build of a production-ready AI agent using n8n.',
+      sections: [
+        {
+          heading: 'Agent architecture',
+          items: ['Workflows vs. autonomous agents.', 'Prompt engineering, system instructions, and skill creation.'],
+        },
+        {
+          heading: 'Tools & integrations',
+          items: ['Tools and MCP (Model Context Protocol) server integration.', 'Slack and Telegram agent integration.'],
+        },
+        {
+          heading: 'Safety & operations',
+          items: ['Human-in-the-Loop (HITL) approvals for destructive actions.', 'Agent debugging via session trace analysis.', 'Credential security and version rollback management.'],
+        },
+      ],
+    },
+  ],
+};
 
 export const credentials = [
     {
