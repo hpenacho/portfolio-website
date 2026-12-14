@@ -29,16 +29,13 @@ export const person = {
 
 export const FeaturedContent = {
   replacedCredentialTitle: 'n8n Quickstart',
-  sectionEyebrow: 'Credentials & Training',
   sectionHeading: 'Professional Development',
-  sectionSummary: 'Selected course completions and technical training across AI, automation and integrations.',
   archiveHeading: 'Courses & Certificates',
-  archiveSummary: 'A collection of course completions and technical training across AI, integrations and workflow automation.',
   featureAriaLabel: 'Featured n8n course and pathway achievements',
   badgeListAriaLabel: 'n8n course and pathway badges',
   eyebrow: 'Featured Training',
   heading: 'n8n Workflow Automation & AI',
-  summary: 'Training across workflow design, API integrations, AI agents, testing and production-ready automation.',
+  summary: 'Workflow design · API integrations · AI agents · Testing & production readiness',
   dateRange: 'November–December 2026',
   badgeCountLabel: 'badges',
   interactionHint: 'Select a badge to view details',
