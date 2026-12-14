@@ -27,6 +27,63 @@ export const person = {
   },
 };
 
+export const n8nFeaturedBadges = [
+  {
+    id: 'essentials',
+    title: 'Essentials: Your First Workflows',
+    shortTitle: 'Essentials',
+    completed: '21 November 2026',
+    image: '/badges/n8nEssentials.webp',
+    description: 'Learned the foundations of building workflows in n8n, connecting steps and automating repeatable tasks.',
+    accredibleUrl: null,
+  },
+  {
+    id: 'integrations',
+    title: 'Integrations: APIs & Connected',
+    shortTitle: 'Integrations',
+    completed: '26 November 2026',
+    image: '/badges/n8nIntegrations.webp',
+    description: 'Focused on connecting services and working with APIs to move data between systems and build connected automations.',
+    accredibleUrl: null,
+  },
+  {
+    id: 'pathway',
+    title: 'Foundations Pathway',
+    shortTitle: 'Foundations Pathway',
+    completed: '28 November 2026',
+    image: '/badges/n8nFoundationsPathway.webp',
+    description: 'Completed the n8n Foundations learning pathway, bringing together the core concepts covered in the course sequence.',
+    accredibleUrl: null,
+  },
+  {
+    id: 'in-practice',
+    title: 'In Practice: AI, Testing & Best Practices',
+    shortTitle: 'AI & Best Practices',
+    completed: '28 November 2026',
+    image: '/badges/n8nInPracticeAI.webp',
+    description: 'Explored practical AI workflows, testing approaches and practices for making automations more reliable.',
+    accredibleUrl: null,
+  },
+  {
+    id: 'agents',
+    title: 'Introduction to Agents',
+    shortTitle: 'Introduction to Agents',
+    completed: '1 December 2026',
+    image: '/badges/n8nIntroductionToAgents.webp',
+    description: 'An introduction to agentic workflows in n8n and how AI agents can use tools and connected services to complete tasks.',
+    accredibleUrl: null,
+  },
+  {
+    id: 'quickstart',
+    title: 'n8n Quickstart',
+    shortTitle: 'Quickstart',
+    completed: '19 November 2026',
+    image: '/badges/n8nQuickstart.webp',
+    description: 'A practical introduction to n8n, building a first workflow and understanding the core workflow-building experience.',
+    accredibleUrl: null,
+  },
+];
+
 export const credentials = [
   {
     title: 'n8n Quickstart',
