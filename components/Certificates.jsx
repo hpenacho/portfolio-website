@@ -236,6 +236,9 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
                           <span className={`${styles.badgeActionIndicator} ${styles.plusIcon}`} aria-hidden="true">+</span>
                         </span>
                         <span className={styles.badgeLabel}>{badge.label}</span>
+                        {badge.typeLabel && (
+                          <span className={styles.badgeTypeTag}>{badge.typeLabel}</span>
+                        )}
                       </button>
                     );
                   })}
