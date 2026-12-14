@@ -9,7 +9,7 @@ export const person = {
   cvUrl:          '/hugo-penacho-cv.pdf',
   available:      true,
   availableLabel: 'Available now',
-  openToRoles:    ['Solutions Engineering', 'Technical Consulting', 'Implementation', 'AI Solutions & Automation'],
+  openToRoles:    ['Solutions Engineering', 'Technical Consulting', 'AI Solutions & Automation'],
   roleLine:       'Senior Technical Consultant · Solutions Engineer',
   valueProp:      'I turn complex technical requirements into reliable solutions, integrations and intelligent automations.',
   tagline:        `Protecting your deadline by asking the hard questions two weeks early`,
