@@ -274,10 +274,10 @@ a.previewFrame:hover { border-color: var(--gold); transform: translateY(-2px); }
 
 .badgeButton:hover {
   z-index: 3;
-  transform: translateY(-3px) scale(1.13);
+  transform: translateY(-4px) scale(1.13);
   border-color: var(--gold-glow);
   background: var(--bg-surface);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.09);
+  box-shadow: 0 9px 24px rgba(0, 0, 0, 0.13);
 }
 
 .badgeButton:focus-visible {
@@ -341,6 +341,23 @@ a.previewFrame:hover { border-color: var(--gold); transform: translateY(-2px); }
   font-weight: 650;
   line-height: 1.25;
   text-align: center;
+}
+
+.badgeTypeTag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: -0.08rem;
+  padding: 0.13rem 0.48rem;
+  border: 1px solid var(--sage-pale);
+  border-radius: 999px;
+  background: var(--sage-pale);
+  color: var(--sage);
+  font-size: 0.61rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+  text-transform: uppercase;
 }
 
 .badgeModalBackdrop {
