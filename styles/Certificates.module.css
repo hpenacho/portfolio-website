@@ -168,17 +168,14 @@ a.previewFrame:hover { border-color: var(--gold); transform: translateY(-2px); }
 }
 
 .featuredCardHeader {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1rem;
+  display: block;
 }
 
 .featuredCardCopy { min-width: 0; }
 
 .featuredEyebrow {
   display: inline-block;
-  margin-bottom: 0.25rem;
+  margin-bottom: 0;
   color: var(--gold);
   font-size: 0.66rem;
   font-weight: 700;
@@ -213,6 +210,62 @@ a.previewFrame:hover { border-color: var(--gold); transform: translateY(-2px); }
 }
 
 .badgeArea { min-width: 0; }
+
+
+.featuredEyebrowRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.42rem;
+}
+
+.featuredActions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.linkedinPostLink {
+  display: inline-flex;
+  min-height: 28px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.32rem;
+  padding: 0.28rem 0.55rem;
+  border: 1px solid var(--border-hi);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 0.7rem;
+  font-weight: 650;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.linkedinPostLink:hover {
+  transform: translateY(-1px);
+  border-color: var(--gold);
+  background: var(--bg-surface);
+  color: var(--gold);
+}
+
+.linkedinPostLink:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.linkedinPostMark {
+  color: #0a66c2;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+}
 
 .interactionCue {
   display: inline-flex;
@@ -273,7 +326,7 @@ a.previewFrame:hover { border-color: var(--gold); transform: translateY(-2px); }
 .badgeImageWrap {
   position: relative;
   display: grid;
-  width: min(100%, 124px);
+  width: min(100%, 143px);
   aspect-ratio: 1;
   place-items: center;
 }
@@ -281,7 +334,7 @@ a.previewFrame:hover { border-color: var(--gold); transform: translateY(-2px); }
 .badgeImage {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
   object-fit: contain;
 }
 
@@ -572,7 +625,7 @@ a.verifyButton:hover {
 
 @media (max-width: 900px) and (min-width: 701px) {
   .badgeGrid { gap: 0.2rem; }
-  .badgeImageWrap { width: min(100%, 112px); }
+  .badgeImageWrap { width: min(100%, 129px); }
   .badgeLabel { font-size: 0.76rem; }
 }
 
@@ -582,11 +635,15 @@ a.verifyButton:hover {
     margin-bottom: 1.1rem;
     text-align: center;
   }
-  .featuredCardHeader {
-    align-items: center;
-    flex-direction: column;
-    gap: 0.45rem;
-    text-align: center;
+  .featuredEyebrowRow {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.55rem 0.85rem;
+    margin-bottom: 0.55rem;
+  }
+  .featuredActions {
+    justify-content: center;
+    gap: 0.55rem 0.75rem;
   }
   .featuredCardCopy {
     width: 100%;
@@ -594,17 +651,13 @@ a.verifyButton:hover {
   }
   .featuredTitle { font-size: 1.16rem; }
   .featuredDescription { font-size: 0.84rem; }
-  .featuredMeta {
-    justify-content: center;
-    padding-bottom: 0;
-  }
   .badgeGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.6rem 0.7rem;
     padding: 0.2rem 0.1rem 0.35rem;
   }
   .badgeButton { padding: 0.35rem 0.25rem 0.45rem; }
-  .badgeImageWrap { width: min(100%, 148px); }
+  .badgeImageWrap { width: min(100%, 170px); }
   .badgeLabel { font-size: 0.9rem; }
   .badgeActionIndicator {
     right: 0.08rem;
