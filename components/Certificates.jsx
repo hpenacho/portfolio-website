@@ -198,9 +198,8 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
                         rel="noopener noreferrer"
                         aria-label="View the n8n achievements post on LinkedIn"
                       >
-                        <span className={styles.linkedinPostMark} aria-hidden="true">in</span>
                         {FeaturedContent.linkedinPostLabel}
-                        <span aria-hidden="true">↗</span>
+                        <span className={styles.linkedinPostArrow} aria-hidden="true">↗</span>
                       </a>
                     </div>
                   </div>
@@ -233,7 +232,7 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
                             alt=""
                             width={400}
                             height={400}
-                            sizes="(max-width: 700px) 170px, 143px"
+                            sizes="(max-width: 700px) 200px, (max-width: 900px) 150px, 180px"
                             className={styles.badgeImage}
                           />
                           <span className={`${styles.badgeActionIndicator} ${styles.plusIcon}`} aria-hidden="true">+</span>
