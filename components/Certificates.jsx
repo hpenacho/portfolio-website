@@ -189,10 +189,6 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
                   <p className={styles.featuredDescription}>{FeaturedContent.summary}</p>
                 </div>
                 <div className={styles.featuredMeta}>
-                  <span className={styles.metaPill}>
-                    <strong>{FeaturedContent.badges.length}</strong> {FeaturedContent.badgeCountLabel}
-                  </span>
-                  <span className={styles.metaPill}>{FeaturedContent.dateRange}</span>
                   <span className={styles.interactionCue}>
                     <span className={`${styles.interactionCueIcon} ${styles.plusIcon}`} aria-hidden="true">+</span>
                     {FeaturedContent.interactionHint}
