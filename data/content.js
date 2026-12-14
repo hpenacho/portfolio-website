@@ -37,6 +37,7 @@ export const FeaturedContent = {
   dateRange: 'November–December 2026',
   badgeCountLabel: 'badges',
   interactionHint: 'Hover and click a badge for course details',
+  badgeOpenLabel: 'View details',
   completedLabel: 'Completed',
   verifyLabel: 'Verify on Accredible',
   missingUrlHint: 'Add this badge’s public Accredible URL in data/content.js',
