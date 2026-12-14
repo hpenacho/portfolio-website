@@ -28,6 +28,7 @@ export const person = {
 };
 
 export const FeaturedContent = {
+  replacedCredentialTitle: 'n8n Quickstart',
   featureAriaLabel: 'Featured n8n learning achievements',
   badgeListAriaLabel: 'n8n course and pathway badges',
   eyebrow: 'Featured learning',
