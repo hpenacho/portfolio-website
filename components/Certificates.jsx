@@ -165,7 +165,7 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
 
   return (
     <section id="certificates" className={`${styles.section} ${archive ? styles.archiveSection : ''}`}>
-      <div className="container">
+      <div className="container-wide">
         <div className={styles.sectionHeading}>
           {archive ? (
             <h1 className={styles.heading}>{FeaturedContent.archiveHeading}</h1>

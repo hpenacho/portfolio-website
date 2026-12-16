@@ -48,7 +48,7 @@ export const FeaturedContent = {
     {
       id: 'foundations',
       label: 'Foundations',
-      typeLabel: 'Pathway',
+      typeLabel: 'Foundations Pathway',
       buttonLabel: 'View course details: Foundations Pathway',
       title: 'Foundations Pathway',
       kind: 'Pathway completion',

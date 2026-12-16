@@ -329,7 +329,7 @@ a.previewFrame:hover { border-color: var(--gold); transform: translateY(-2px); }
 .badgeImageWrap {
   position: relative;
   display: grid;
-  width: min(100%, 150px);
+  width: min(100%, 168px);
   aspect-ratio: 1;
   place-items: center;
 }
@@ -435,7 +435,7 @@ a.previewFrame:hover { border-color: var(--gold); transform: translateY(-2px); }
 
 .badgeModalHeader {
   display: grid;
-  grid-template-columns: minmax(170px, 210px) minmax(0, 1fr);
+  grid-template-columns: minmax(187px, 231px) minmax(0, 1fr);
   align-items: center;
   gap: 1.65rem;
 }
@@ -450,9 +450,9 @@ a.previewFrame:hover { border-color: var(--gold); transform: translateY(-2px); }
 
 .badgeModalImage {
   display: block;
-  width: min(100%, 205px);
+  width: min(100%, 226px);
   height: auto;
-  max-height: 215px;
+  max-height: 237px;
   object-fit: contain;
   filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.16));
   animation: badgeCenterStage 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.04s both;
@@ -628,7 +628,7 @@ a.verifyButton:hover {
 
 @media (max-width: 900px) and (min-width: 701px) {
   .badgeGrid { gap: 0.2rem; }
-  .badgeImageWrap { width: min(100%, 135px); }
+  .badgeImageWrap { width: min(100%, 140px); }
   .badgeLabel { font-size: 0.76rem; }
 }
 
@@ -638,29 +638,40 @@ a.verifyButton:hover {
     margin-bottom: 1.1rem;
     text-align: center;
   }
+  .featuredCardHeader,
+  .featuredCardCopy,
   .featuredEyebrowRow {
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 0.55rem 0.85rem;
-    margin-bottom: 0.55rem;
+    display: contents;
+  }
+  .featuredEyebrow {
+    order: 1;
+    text-align: center;
   }
   .featuredActions {
+    order: 4;
     justify-content: center;
     gap: 0.55rem 0.75rem;
   }
-  .featuredCardCopy {
-    width: 100%;
+  .featuredTitle {
+    order: 2;
+    font-size: 1.16rem;
     text-align: center;
   }
-  .featuredTitle { font-size: 1.16rem; }
-  .featuredDescription { font-size: 0.84rem; }
+  .featuredDescription {
+    order: 3;
+    font-size: 0.84rem;
+    text-align: center;
+  }
+  .badgeArea {
+    order: 5;
+  }
   .badgeGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.8rem 0.75rem;
     padding: 0.45rem 0.1rem 0.45rem;
   }
   .badgeButton { padding: 0.4rem 0.3rem 0.5rem; }
-  .badgeImageWrap { width: min(100%, 170px); }
+  .badgeImageWrap { width: min(100%, 176px); }
   .badgeLabel { font-size: 0.9rem; }
   .badgeActionIndicator {
     right: 0.08rem;
