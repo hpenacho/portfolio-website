@@ -7,16 +7,19 @@ const links = [
   { href: '#experience',      label: 'Experience' },
   { href: '#education',      label: 'Education' },
   { href: '#about',           label: 'About' },
-  // { href: '#projects',        label: 'Projects' },
   { href: '#recommendations', label: 'Recommendations' },
-  // { href: '#video',           label: 'Video' },
 ];
 
 function ThemeToggle() {
   const [theme, setTheme] = useState('light');
 
   useEffect(() => {
-    const saved = localStorage.getItem('theme');
+    let saved = null;
+    try {
+      saved = localStorage.getItem('theme');
+    } catch {
+      // Ignore storage errors in restricted environments
+    }
     const preferred = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     const resolved = saved || preferred;
     setTheme(resolved);
@@ -27,7 +30,11 @@ function ThemeToggle() {
     const next = theme === 'light' ? 'dark' : 'light';
     setTheme(next);
     document.documentElement.setAttribute('data-theme', next);
-    localStorage.setItem('theme', next);
+    try {
+      localStorage.setItem('theme', next);
+    } catch {
+      // Ignore storage errors in restricted environments
+    }
   };
 
   return (
@@ -130,7 +137,16 @@ export default function Nav() {
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
+    if (!menuOpen) return () => { document.body.style.overflow = ''; };
+
+    const handleKeyDown = event => {
+      if (event.key === 'Escape') setMenuOpen(false);
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = '';
+      document.removeEventListener('keydown', handleKeyDown);
+    };
   }, [menuOpen]);
 
   return (
@@ -173,6 +189,7 @@ export default function Nav() {
             className={`${styles.burger} ${menuOpen ? styles.burgerOpen : ''}`}
             onClick={() => setMenuOpen(v => !v)}
             aria-label="Toggle menu"
+            aria-expanded={menuOpen}
           >
             <span /><span /><span />
           </button>

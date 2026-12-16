@@ -13,6 +13,7 @@ export default function CertificatesPage() {
           name="description"
           content={`Courses and professional certificates completed by ${person.name}, covering AI agents, integrations and workflow automation.`}
         />
+        <link rel="canonical" href="https://www.hugopenacho.com/certificates" />
       </Head>
 
       <Nav />

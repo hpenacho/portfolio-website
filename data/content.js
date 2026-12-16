@@ -9,6 +9,8 @@ export const person = {
   cvUrl:          '/hugo-penacho-cv.pdf',
   available:      true,
   availableLabel: 'Available now',
+  availableNote:  'Remote-first · Portugal',
+  totalRecommendations: 17,
   openToRoles:    ['Solutions Engineering', 'Technical Consulting', 'AI Solutions & Automation'],
   roleLine:       'Senior Technical Consultant · Solutions Engineer',
   valueProp:      'I turn complex technical requirements into reliable solutions, integrations and intelligent automations.',
@@ -47,7 +49,6 @@ export const FeaturedContent = {
   badges: [
     {
       id: 'foundations',
-      label: 'Foundations',
       typeLabel: 'Foundations Pathway',
       buttonLabel: 'View course details: Foundations Pathway',
       title: 'Foundations Pathway',

@@ -29,17 +29,16 @@ export default function Document() {
       <Head>
         <script dangerouslySetInnerHTML={{ __html: `
           (function() {
-            var saved = localStorage.getItem('theme');
+            var saved = null;
+            try { saved = localStorage.getItem('theme'); } catch (e) {}
             var preferred = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
             document.documentElement.setAttribute('data-theme', saved || preferred);
           })();
         `}} />
 
         {/* Primary SEO */}
-        <meta name="description" content={seoDescription} />
         <meta name="author" content={person.name} />
         <meta name="robots" content="index, follow" />
-        <link rel="canonical" href={SITE_URL} />
 
         {/* Open Graph */}
         <meta property="og:type"        content="website" />

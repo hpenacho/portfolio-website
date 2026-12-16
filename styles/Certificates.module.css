@@ -159,6 +159,14 @@ a.previewFrame:hover { border-color: var(--gold); transform: translateY(-2px); }
   border-radius: 12px;
   background: var(--bg-card);
   box-shadow: var(--shadow-card);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.featuredCard.visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .featuredCardMain {
@@ -309,7 +317,14 @@ a.previewFrame:hover { border-color: var(--gold); transform: translateY(-2px); }
   font: inherit;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease, opacity 0.22s ease;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+}
+
+.badgeButton.visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .badgeButton:hover {
@@ -318,6 +333,8 @@ a.previewFrame:hover { border-color: var(--gold); transform: translateY(-2px); }
   border-color: var(--gold-glow);
   background: var(--bg-surface);
   box-shadow: 0 9px 24px rgba(0, 0, 0, 0.13);
+  transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+  transition-delay: 0s !important;
 }
 
 .badgeButton:focus-visible {
@@ -417,6 +434,7 @@ a.previewFrame:hover { border-color: var(--gold); transform: translateY(-2px); }
 }
 
 .badgeModal {
+  position: relative;
   display: block;
   width: min(940px, 100%);
   max-height: min(92dvh, 920px);
@@ -431,6 +449,31 @@ a.previewFrame:hover { border-color: var(--gold); transform: translateY(-2px); }
   outline: none;
   cursor: pointer;
   animation: modalLiftIn 0.34s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.modalClose {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--bg-surface);
+  color: var(--text-2);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.modalClose:hover,
+.modalClose:focus-visible {
+  background: var(--gold-pale);
+  border-color: var(--gold);
+  color: var(--gold);
 }
 
 .badgeModalHeader {
@@ -725,7 +768,13 @@ a.verifyButton:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .featuredCard,
   .badgeButton,
+  .credential {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
   .badgeModalBackdrop,
   .badgeModal,
   .badgeModalImage,

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { createPortal } from 'react-dom';
 import { useEffect, useRef, useState } from 'react';
 import { useReveal } from '../hooks/useReveal';
+import { LinkedInIcon } from './Icons';
 import styles from '../styles/Certificates.module.css';
 import { credentials, FeaturedContent } from '../data/content';
 
@@ -69,7 +70,8 @@ function CredentialRow({ item }) {
 
 export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENTIAL_LIMIT }) {
   const [selectedBadgeId, setSelectedBadgeId] = useState(null);
-  const featuredCardRef = useRef(null);
+  const [featuredRef, featuredVisible] = useReveal(0.08);
+  const [badgesRef, badgesVisible] = useReveal(0.1);
   const modalRef = useRef(null);
   const lastBadgeTriggerRef = useRef(null);
   const touchStartRef = useRef(null);
@@ -80,16 +82,8 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
 
     const previousOverflow = document.body.style.overflow;
     const previouslyFocused = document.activeElement;
-    const appRoot = document.getElementById('__next');
-    const previousAppFilter = appRoot?.style.filter || '';
-    const previousAppTransition = appRoot?.style.transition || '';
 
     document.body.style.overflow = 'hidden';
-
-    if (appRoot) {
-      appRoot.style.transition = 'filter 260ms ease';
-      appRoot.style.filter = 'blur(3px)';
-    }
 
     modalRef.current?.focus();
 
@@ -125,10 +119,6 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
     document.addEventListener('keydown', handleKeyDown);
     return () => {
       document.body.style.overflow = previousOverflow;
-      if (appRoot) {
-        appRoot.style.filter = previousAppFilter;
-        appRoot.style.transition = previousAppTransition;
-      }
       document.removeEventListener('keydown', handleKeyDown);
       const focusTarget = lastBadgeTriggerRef.current || previouslyFocused;
       if (focusTarget && typeof focusTarget.focus === 'function') focusTarget.focus();
@@ -176,8 +166,8 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
 
         {!archive && (
           <article
-            ref={featuredCardRef}
-            className={styles.featuredCard}
+            ref={featuredRef}
+            className={`${styles.featuredCard} ${featuredVisible ? styles.visible : ''}`}
             onClick={handleFeaturedCardClick}
             aria-label={FeaturedContent.featureAriaLabel}
           >
@@ -198,11 +188,7 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
                         rel="noopener noreferrer"
                         aria-label="View the n8n achievements post on LinkedIn"
                       >
-                        <svg className={styles.linkedinIcon} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                          <path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.35V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.264 2.37 4.264 5.455v6.286z" />
-                          <path fill="currentColor" d="M5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124z" />
-                          <path fill="currentColor" d="M3.55 9h3.55v11.452H3.55z" />
-                        </svg>
+                        <LinkedInIcon size={15} className={styles.linkedinIcon} />
                         {FeaturedContent.linkedinPostLabel}
                       </a>
                     </div>
@@ -213,14 +199,15 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
               </div>
 
               <div className={styles.badgeArea}>
-                <div className={styles.badgeGrid} aria-label={FeaturedContent.badgeListAriaLabel}>
-                  {FeaturedContent.badges.map(badge => {
+                <div ref={badgesRef} className={styles.badgeGrid} aria-label={FeaturedContent.badgeListAriaLabel}>
+                  {FeaturedContent.badges.map((badge, index) => {
                     const selected = selectedBadgeId === badge.id;
                     return (
                       <button
                         key={badge.id}
                         type="button"
-                        className={styles.badgeButton}
+                        className={`${styles.badgeButton} ${badgesVisible ? styles.visible : ''}`}
+                        style={{ transitionDelay: `${index * 0.07}s` }}
                         data-badge-trigger
                         aria-label={badge.buttonLabel}
                         aria-expanded={selected}
@@ -236,7 +223,7 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
                             alt=""
                             width={400}
                             height={400}
-                            sizes="(max-width: 700px) 170px, (max-width: 900px) 135px, 150px"
+                            sizes="(max-width: 700px) 176px, (max-width: 900px) 140px, 168px"
                             className={styles.badgeImage}
                           />
                           <span className={`${styles.badgeActionIndicator} ${styles.plusIcon}`} aria-hidden="true">+</span>
@@ -270,6 +257,14 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
                   tabIndex={-1}
                   onClick={() => setSelectedBadgeId(null)}
                 >
+                  <button
+                    type="button"
+                    className={styles.modalClose}
+                    aria-label="Close badge details"
+                    onClick={() => setSelectedBadgeId(null)}
+                  >
+                    ×
+                  </button>
                   <div className={styles.badgeModalHeader}>
                     <div className={styles.badgeModalArtwork}>
                       <Image
@@ -277,7 +272,7 @@ export default function Certificates({ archive = false, limit = HOMEPAGE_CREDENT
                         alt={selectedBadge.title}
                         width={240}
                         height={240}
-                        sizes="(max-width: 700px) 112px, 210px"
+                        sizes="(max-width: 700px) 112px, 226px"
                         className={styles.badgeModalImage}
                         priority
                       />

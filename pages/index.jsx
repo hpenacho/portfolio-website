@@ -1,7 +1,6 @@
 import Head from 'next/head';
 import Nav from '../components/Nav';
 import Hero from '../components/Hero';
-import Metrics from '../components/Metrics';
 import About from '../components/About';
 import Timeline from '../components/Timeline';
 import Skills from '../components/Skills';
@@ -16,6 +15,11 @@ export default function Home() {
     <>
       <Head>
         <title>{`${person.name} — ${person.role}`}</title>
+        <meta
+          name="description"
+          content="Senior Technical Consultant: 300+ SaaS rollouts for 100+ enterprise clients. Remote-first, based in Europe."
+        />
+        <link rel="canonical" href="https://www.hugopenacho.com" />
       </Head>
 
       <Nav />
@@ -34,7 +38,6 @@ export default function Home() {
           id="education"
           eyebrow="Background"
           title="Academic History"
-          subtitle="                                 "
           items={education}
           surface={false}
         />
@@ -42,10 +45,7 @@ export default function Home() {
         <Skills />
         <Certificates limit={5} />
         <About />
-        {/* <Currently /> */}
-        {/* <Projects /> */}
         <Recommendations />
-        {/* <Video /> */}
         <Footer />
       </main>
     </>
